@@ -1,9 +1,9 @@
 {
-  "name": "wildflowertatto",
+  "name": "delftbluetattoo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev -p 1234",
+    "dev": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch(e){}\" && next dev -p 3000",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

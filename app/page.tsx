@@ -5,9 +5,6 @@ import { motion } from "framer-motion";
 
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
-import SpecializationsSection from "@/components/SpecializationsSection";
-import ServicesSection from "@/components/ServicesSection";
-import HealedTattoosSection from "@/components/HealedTattoosSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import InformationSection from "@/components/InformationSection";
 
@@ -20,9 +17,6 @@ export default function HomePage() {
       <HeroSection />
 
       <AboutSection />
-      <SpecializationsSection />
-      <ServicesSection />
-      <HealedTattoosSection />
       <PortfolioSection />
       <InformationSection />
 

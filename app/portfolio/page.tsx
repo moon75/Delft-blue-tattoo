@@ -9,26 +9,26 @@ import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 import type { StaticImageData } from "next/image";
 
-import birdImg        from "@/src/assets/images/colourrealismbirdtattoo.JPG";
-import dogsImg        from "@/src/assets/images/microcolourrealismtattoodogs.JPG";
-import tigerImg       from "@/src/assets/images/blackandgreyealismtattoo-tiger.JPG";
-import botanicalImg   from "@/src/assets/images/colourrealismbotanicalpoppytattoo.JPG";
-import portraitImg    from "@/src/assets/images/blackandgreyrealismportraittattoo.JPG";
-import flowerImg      from "@/src/assets/images/botanicaldandilionflowertattoo.jpeg";
-import limeImg        from "@/src/assets/images/realismcolourlimebotanicaltatoo.JPG";
-import cherryImg      from "@/src/assets/images/colourcherrytattoorealism.jpeg";
-import daffodilImg    from "@/src/assets/images/daffodilcolourealismtattoo.jpeg";
-import healedImg      from "@/src/assets/images/healedmicrocolourrealismtattoo.JPG";
-import femBotImg      from "@/src/assets/images/colourfulfemininebotanicaltattoo.jpeg";
-import poppyImg       from "@/src/assets/images/poppytattooexample1.jpeg";
-import coverupImg     from "@/src/assets/images/coveruptattoo.jpeg";
+import birdImg        from "@/src/assets/images/stock-8.jpg";
+import dogsImg        from "@/src/assets/images/stock-9.jpg";
+import tigerImg       from "@/src/assets/images/stock-1.jpg";
+import botanicalImg   from "@/src/assets/images/stock-2.jpg";
+import portraitImg    from "@/src/assets/images/stock-3.jpg";
+import flowerImg      from "@/src/assets/images/stock-4.jpg";
+import limeImg        from "@/src/assets/images/stock-5.jpg";
+import cherryImg      from "@/src/assets/images/stock-6.jpg";
+import daffodilImg    from "@/src/assets/images/stock-7.jpg";
+import healedImg      from "@/src/assets/images/stock-8.jpg";
+import femBotImg      from "@/src/assets/images/stock-9.jpg";
+import poppyImg       from "@/src/assets/images/stock-1.jpg";
+import coverupImg     from "@/src/assets/images/stock-2.jpg";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-type Category = "animalPet" | "microRealism" | "blackGrey" | "botanical" | "portrait" | "coverup" | "healed";
+type Category = "delftBlue" | "delftBlueRealism" | "healed";
 type Filter = "all" | Category;
 
-const validFilters: Filter[] = ["all", "animalPet", "microRealism", "blackGrey", "botanical", "portrait", "coverup", "healed"];
+const validFilters: Filter[] = ["all", "delftBlue", "delftBlueRealism", "healed"];
 
 interface SanityImage {
   _id: string;
@@ -47,19 +47,19 @@ interface StaticItem {
 }
 
 const staticFallback: StaticItem[] = [
-  { _id: "s1",  alt: "Colour realism bird tattoo",           categories: ["animalPet"],   order: 1,  staticSrc: birdImg },
-  { _id: "s2",  alt: "Micro realism dogs portrait tattoo",   categories: ["microRealism"],order: 2,  staticSrc: dogsImg },
-  { _id: "s3",  alt: "Black and grey tiger tattoo",          categories: ["blackGrey"],   order: 3,  staticSrc: tigerImg },
-  { _id: "s4",  alt: "Colour botanical poppy tattoo",        categories: ["botanical"],   order: 4,  staticSrc: botanicalImg },
-  { _id: "s5",  alt: "Black and grey portrait tattoo",       categories: ["portrait"],    order: 5,  staticSrc: portraitImg },
-  { _id: "s6",  alt: "Botanical dandelion flower tattoo",    categories: ["healed"],      order: 6,  staticSrc: flowerImg },
-  { _id: "s7",  alt: "Colour realism lime botanical tattoo", categories: ["botanical"],   order: 7,  staticSrc: limeImg },
-  { _id: "s8",  alt: "Colour cherry realism tattoo",         categories: ["healed"],      order: 8,  staticSrc: cherryImg },
-  { _id: "s9",  alt: "Daffodil colour realism tattoo",       categories: ["botanical"],   order: 9,  staticSrc: daffodilImg },
-  { _id: "s10", alt: "Healed micro colour realism tattoo",   categories: ["healed"],      order: 10, staticSrc: healedImg },
-  { _id: "s11", alt: "Colourful feminine botanical tattoo",  categories: ["botanical"],   order: 11, staticSrc: femBotImg },
-  { _id: "s12", alt: "Poppy tattoo example",                 categories: ["botanical"],   order: 12, staticSrc: poppyImg },
-  { _id: "s13", alt: "Cover up tattoo",                      categories: ["coverup"],     order: 13, staticSrc: coverupImg },
+  { _id: "s1", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 1, staticSrc: birdImg },
+  { _id: "s2", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 2, staticSrc: dogsImg },
+  { _id: "s3", alt: "Placeholder tattoo image", categories: ["healed"], order: 3, staticSrc: tigerImg },
+  { _id: "s4", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 4, staticSrc: botanicalImg },
+  { _id: "s5", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 5, staticSrc: portraitImg },
+  { _id: "s6", alt: "Placeholder tattoo image", categories: ["healed"], order: 6, staticSrc: flowerImg },
+  { _id: "s7", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 7, staticSrc: limeImg },
+  { _id: "s8", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 8, staticSrc: cherryImg },
+  { _id: "s9", alt: "Placeholder tattoo image", categories: ["healed"], order: 9, staticSrc: daffodilImg },
+  { _id: "s10", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 10, staticSrc: healedImg },
+  { _id: "s11", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 11, staticSrc: femBotImg },
+  { _id: "s12", alt: "Placeholder tattoo image", categories: ["healed"], order: 12, staticSrc: poppyImg },
+  { _id: "s13", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 13, staticSrc: coverupImg },
 ];
 
 const QUERY = `*[_type == "portfolioImage"] | order(order asc) {
@@ -82,14 +82,10 @@ export default function PortfolioPage() {
   }, []);
 
   const filters: { key: Filter; label: string }[] = [
-    { key: "all",          label: "All" },
-    { key: "botanical",    label: t("portfolio.categories.botanical") },
-    { key: "animalPet",    label: t("portfolio.categories.animalPet") },
-    { key: "microRealism", label: t("portfolio.categories.microRealism") },
-    { key: "blackGrey",    label: t("portfolio.categories.blackGrey") },
-    { key: "portrait",     label: t("portfolio.categories.portrait") },
-    { key: "coverup",      label: "Cover Ups" },
-    { key: "healed",       label: "Healed" },
+    { key: "all",              label: "All" },
+    { key: "delftBlue",        label: t("portfolio.categories.delftBlue") },
+    { key: "delftBlueRealism", label: t("portfolio.categories.delftBlueRealism") },
+    { key: "healed",           label: t("portfolio.categories.healed") },
   ];
 
   const useSanity = items.length > 0;
@@ -112,14 +108,6 @@ export default function PortfolioPage() {
           >
             {t("portfolio.heading")}
           </motion.h1>
-          <motion.p
-            className="mt-4 text-ink/60 text-[15px] max-w-xl leading-relaxed"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease, delay: 0.15 }}
-          >
-            {t("specializations.intro1")}
-          </motion.p>
         </div>
       </section>
 
@@ -138,8 +126,8 @@ export default function PortfolioPage() {
                 onClick={() => setActive(key)}
                 className="relative shrink-0 px-4 py-1.5 text-[11px] tracking-[0.18em] uppercase transition-colors rounded-full"
                 style={{
-                  color: active === key ? "var(--color-sage)" : "rgba(42,42,38,0.45)",
-                  background: active === key ? "rgba(102,120,90,0.08)" : "transparent",
+                  color: active === key ? "var(--color-sage)" : "rgba(47,38,155,0.45)",
+                  background: active === key ? "rgba(94,115,198,0.08)" : "transparent",
                   fontFamily: "var(--font-catamaran), sans-serif",
                   fontWeight: 600,
                 }}

@@ -8,26 +8,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Primary text green (logo / headings)
+        // Primary blue (logo / headings)
         sage: {
-          DEFAULT: "#869A4E",
-          dark: "#6c7d3e",
-          light: "#a1b66a",
+          DEFAULT: "#5E73C6",
+          dark: "#2F269B",
+          light: "#B4C0E6",
         },
-        // Background green (soft band)
+        // Soft blue band
         moss: {
-          DEFAULT: "#BBC69C",
-          light: "#d1d9b8",
-          dark: "#9da884",
+          DEFAULT: "#B4C0E6",
+          light: "#E9ECF3",
+          dark: "#9fb0e0",
         },
         // Light neutral background
-        bone: "#F7F7F5",
+        bone: "#E9ECF3",
         cream: {
-          DEFAULT: "#FEF0D1",
-          dark: "#f5e0a8",
-          light: "#fff8e5",
+          DEFAULT: "#E9ECF3",
+          dark: "#B4C0E6",
+          light: "#FFFFFF",
         },
-        ink: "#2b2820",
+        ink: "#2F269B",
+        // Header menu
+        menu: "#280F62",
         // WhatsApp brand
         whatsapp: "#25D366",
       },
@@ -39,9 +41,9 @@ const config: Config = {
         cormorant: ["var(--font-cormorant)", "serif"],
       },
       boxShadow: {
-        soft: "0 2px 12px -2px rgba(43, 40, 32, 0.08)",
-        pill: "0 1px 3px rgba(43, 40, 32, 0.06), inset 0 -1px 0 rgba(43, 40, 32, 0.04)",
-        drawer: "-12px 0 40px -10px rgba(43, 40, 32, 0.25)",
+        soft: "0 2px 12px -2px rgba(47, 38, 155, 0.08)",
+        pill: "0 1px 3px rgba(47, 38, 155, 0.06), inset 0 -1px 0 rgba(47, 38, 155, 0.04)",
+        drawer: "-12px 0 40px -10px rgba(47, 38, 155, 0.25)",
         wa: "0 8px 24px -6px rgba(37, 211, 102, 0.45)",
       },
       keyframes: {

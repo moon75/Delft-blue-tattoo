@@ -78,7 +78,7 @@ export default function ContactPage() {
                 <Field
                   label="Tattoo idea (optional)"
                   name="idea"
-                  placeholder="e.g. Botanical poppy, colour realism, forearm"
+                  placeholder="e.g. Delft Blue tulip design, forearm"
                   value={fields.idea}
                   onChange={handleChange}
                 />

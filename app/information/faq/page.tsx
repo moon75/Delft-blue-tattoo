@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import tattoocolours from "@/src/assets/images/tattoocolours.jpeg";
+import tattoocolours from "@/src/assets/images/stock-8.jpg";
 import { useLocale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
@@ -38,21 +38,15 @@ export default function FaqPage() {
         { id: "q5",  q: t("faq.q5"),  a: t("faq.a5")  },
         { id: "q6",  q: t("faq.q6"),  a: t("faq.a6")  },
         { id: "q7",  q: t("faq.q7"),  a: t("faq.a7")  },
-        { id: "q8",  q: t("faq.q8"),  a: t("faq.a8")  },
-        { id: "q9",  q: t("faq.q9"),  a: t("faq.a9")  },
-        { id: "q10", q: t("faq.q10"), a: t("faq.a10") },
-        { id: "q11", q: t("faq.q11"), a: t("faq.a11") },
-        { id: "q12", q: t("faq.q12"), a: t("faq.a12") },
-        { id: "q13", q: t("faq.q13"), a: t("faq.a13") },
       ];
 
   const bookingQA = cms?.faqs
     ? allFaqs.filter((_, i) => cms.faqs[i]?.category === "Booking")
-    : allFaqs.slice(0, 6);
+    : allFaqs.slice(0, 5);
 
   const generalQA = cms?.faqs
     ? allFaqs.filter((_, i) => cms.faqs[i]?.category === "General")
-    : allFaqs.slice(6);
+    : allFaqs.slice(5);
 
   return (
     <>

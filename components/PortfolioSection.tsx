@@ -8,22 +8,22 @@ import { useLocale } from "@/lib/i18n";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 
-import birdImg      from "@/src/assets/images/colourrealismbirdtattoo.JPG";
-import dogsImg      from "@/src/assets/images/microcolourrealismtattoodogs.JPG";
-import tigerImg     from "@/src/assets/images/blackandgreyealismtattoo-tiger.JPG";
-import botanicalImg from "@/src/assets/images/colourrealismbotanicalpoppytattoo.JPG";
-import portraitImg  from "@/src/assets/images/blackandgreyrealismportraittattoo.JPG";
-import flowerImg    from "@/src/assets/images/botanicaldandilionflowertattoo.jpeg";
+import birdImg      from "@/src/assets/images/stock-6.jpg";
+import dogsImg      from "@/src/assets/images/stock-7.jpg";
+import tigerImg     from "@/src/assets/images/stock-8.jpg";
+import botanicalImg from "@/src/assets/images/stock-9.jpg";
+import portraitImg  from "@/src/assets/images/stock-1.jpg";
+import flowerImg    from "@/src/assets/images/stock-2.jpg";
 
-type CategoryKey = "animalPet" | "microRealism" | "blackGrey" | "botanical" | "portrait" | "healed";
+type CategoryKey = "delftBlue" | "delftBlueRealism" | "healed";
 
 const staticItems: { img: StaticImageData; alt: string; cat: CategoryKey }[] = [
-  { img: birdImg,      alt: "Colour realism bird tattoo",         cat: "animalPet" },
-  { img: dogsImg,      alt: "Micro realism dogs portrait tattoo", cat: "microRealism" },
-  { img: tigerImg,     alt: "Black and grey tiger tattoo",        cat: "blackGrey" },
-  { img: botanicalImg, alt: "Colour botanical poppy tattoo",      cat: "botanical" },
-  { img: portraitImg,  alt: "Black and grey portrait tattoo",     cat: "portrait" },
-  { img: flowerImg,    alt: "Botanical dandelion flower tattoo",  cat: "healed" },
+  { img: birdImg, alt: "Placeholder tattoo image", cat: "delftBlue" },
+  { img: dogsImg, alt: "Placeholder tattoo image", cat: "delftBlueRealism" },
+  { img: tigerImg, alt: "Placeholder tattoo image", cat: "healed" },
+  { img: botanicalImg, alt: "Placeholder tattoo image", cat: "delftBlue" },
+  { img: portraitImg, alt: "Placeholder tattoo image", cat: "delftBlueRealism" },
+  { img: flowerImg, alt: "Placeholder tattoo image", cat: "healed" },
 ];
 
 interface SanityItem {

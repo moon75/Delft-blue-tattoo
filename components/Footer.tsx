@@ -56,7 +56,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 bg-sage-dark text-white px-5 py-2.5 rounded-md text-sm tracking-wider"
-                    whileHover={{ scale: 1.04, backgroundColor: "#869A4E" }}
+                    whileHover={{ scale: 1.04, backgroundColor: "#5E73C6" }}
                     transition={{ duration: 0.2 }}
                     aria-label="Chat on WhatsApp"
                   >
@@ -65,7 +65,7 @@ export default function Footer() {
                   </motion.a>
                   <a href={`tel:${settings.phone}`} className="text-ink/80 text-sm">{settings.phone}</a>
                 </div>
-                <p className="mt-4 text-sm text-ink/70 italic">— Lydia</p>
+                <p className="mt-4 text-sm text-ink/70 italic">— Artist name</p>
               </div>
             </motion.div>
           </div>
@@ -88,7 +88,7 @@ export default function Footer() {
               variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } } }}
             >
               <Link href="/" className="inline-block text-sage hover:text-sage-dark leading-[1] tracking-wide transition-colors" style={{ fontFamily: "var(--font-androgy), serif", fontSize: "clamp(1.5rem, 3vw, 2.25rem)" }}>
-                Wild Flower<br />Tattoo.nl
+                Delft Blue<br />Tattoo
               </Link>
             </motion.div>
 

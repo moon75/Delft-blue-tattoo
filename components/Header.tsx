@@ -5,31 +5,44 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import wildflowerLogo from "@/src/assets/images/wildflower.png";
+import siteLogo from "@/src/assets/images/logo-placeholder.png";
 import { useLocale } from "@/lib/i18n";
 import { contact } from "@/lib/contact";
 import LocaleToggle from "./LocaleToggle";
 import { WhatsAppIcon } from "./WhatsAppFloat";
 
-type NavKey = "home" | "about" | "portfolio" | "aftercare" | "information" | "contact";
+type NavKey = "home" | "about" | "portfolio" | "flash" | "aftercare" | "information" | "contact";
 type NavItem = {
   href: string;
   key: NavKey;
-  children?: { href: string; label: string }[];
+  children?: { href: string; labelKey: string }[];
 };
 
 const navItems: NavItem[] = [
   { href: "/", key: "home" },
-  { href: "/about", key: "about" },
-  { href: "/portfolio", key: "portfolio" },
+  {
+    href: "/about",
+    key: "about",
+    children: [{ href: "/about/painting-delft-blue", labelKey: "paintingDelftBlue" }],
+  },
+  {
+    href: "/portfolio",
+    key: "portfolio",
+    children: [
+      { href: "/portfolio?cat=delftBlue", labelKey: "delftBlueTattoos" },
+      { href: "/portfolio?cat=delftBlueRealism", labelKey: "delftBlueRealism" },
+      { href: "/portfolio?cat=healed", labelKey: "healedTattoos" },
+    ],
+  },
+  { href: "/flash", key: "flash" },
   { href: "/information/aftercare", key: "aftercare" },
   {
     href: "/information",
     key: "information",
     children: [
-      { href: "/information/book", label: "How to Book" },
-      { href: "/information/faq", label: "FAQ" },
-      { href: "/information/terms", label: "Terms & Conditions" },
+      { href: "/information/book", labelKey: "howToBook" },
+      { href: "/information/faq", labelKey: "faq" },
+      { href: "/information/terms", labelKey: "terms" },
     ],
   },
   { href: "/contact", key: "contact" },
@@ -58,7 +71,7 @@ export default function Header() {
         transition={{ duration: 0.5, ease }}
         className="bg-bone border-b border-sage/10 overflow-hidden"
       >
-        <p className="text-center text-[11px] tracking-[0.3em] uppercase text-ink/60 py-2.5 px-4">
+        <p className="text-center text-[11px] tracking-[0.3em] uppercase text-menu/60 py-2.5 px-4">
           {t("tagline")}
         </p>
       </motion.div>
@@ -80,8 +93,8 @@ export default function Header() {
               className="block hover:scale-105 transition-transform duration-500 shrink-0"
             >
               <Image
-                src={wildflowerLogo}
-                alt="Wildflower"
+                src={siteLogo}
+                alt="Delft Blue Tattoo"
                 priority
                 width={140}
                 height={140}
@@ -104,14 +117,15 @@ export default function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, ease, delay: 0.25 + i * 0.07 }}
                     >
-                      <span
-                        className={`flex items-center gap-1 text-[11px] tracking-[0.3em] uppercase cursor-default select-none text-ink group-hover:text-sage ${active ? "text-sage" : ""}`}
+                      <Link
+                        href={item.href}
+                        className={`flex items-center gap-1 text-[11px] tracking-[0.3em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`}
                       >
                         {t(`nav.${item.key}`)}
                         <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5 mt-px transition-transform duration-200 group-hover:rotate-180" aria-hidden>
                           <polyline points="1 1 5 5 9 1" />
                         </svg>
-                      </span>
+                      </Link>
                       <div className="absolute top-full left-0 pt-3 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-200 z-50">
                         <motion.div
                           initial={{ opacity: 0, y: 6 }}
@@ -119,8 +133,8 @@ export default function Header() {
                           className="bg-bone border border-sage/15 rounded-lg shadow-soft py-2 min-w-[180px]"
                         >
                           {item.children.map((child) => (
-                            <Link key={child.href} href={child.href} className="block px-4 py-2.5 text-[11px] tracking-[0.2em] uppercase text-ink/70 hover:text-sage hover:bg-sage/5 transition-colors">
-                              {child.label}
+                            <Link key={child.href} href={child.href} className="block px-4 py-2.5 text-[11px] tracking-[0.2em] uppercase text-menu/70 hover:text-sage hover:bg-sage/5 transition-colors">
+                              {t(`nav.${child.labelKey}`)}
                             </Link>
                           ))}
                         </motion.div>
@@ -138,7 +152,7 @@ export default function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`link-underline text-[11px] tracking-[0.3em] uppercase text-ink hover:text-sage ${active ? "is-active text-sage" : ""}`}
+                      className={`link-underline text-[11px] tracking-[0.3em] uppercase text-menu hover:text-sage ${active ? "is-active text-sage" : ""}`}
                     >
                       {t(`nav.${item.key}`)}
                     </Link>
@@ -210,7 +224,7 @@ export default function Header() {
             >
               <div className="flex items-center justify-between px-6 sm:px-8 py-6 border-b border-sage/15">
                 <span className="text-[11px] tracking-[0.3em] uppercase text-sage-dark">{t("menu.label")}</span>
-                <button type="button" onClick={() => setOpen(false)} aria-label={t("menu.close")} className="text-[11px] tracking-[0.3em] uppercase text-ink hover:text-sage">
+                <button type="button" onClick={() => setOpen(false)} aria-label={t("menu.close")} className="text-[11px] tracking-[0.3em] uppercase text-menu hover:text-sage">
                   {t("menu.close")} ✕
                 </button>
               </div>
@@ -226,14 +240,14 @@ export default function Header() {
                     >
                       {item.children ? (
                         <>
-                          <span className="font-cormorant text-3xl text-sage/60 select-none">
+                          <Link href={item.href} className="font-cormorant text-3xl text-sage hover:text-sage-dark transition-colors">
                             {t(`nav.${item.key}`)}
-                          </span>
+                          </Link>
                           <ul className="mt-2 ml-4 flex flex-col gap-2">
                             {item.children.map((child) => (
                               <li key={child.href}>
-                                <Link href={child.href} className="text-[11px] tracking-[0.25em] uppercase text-ink/60 hover:text-sage transition-colors">
-                                  — {child.label}
+                                <Link href={child.href} className="text-[11px] tracking-[0.25em] uppercase text-menu/60 hover:text-sage transition-colors">
+                                  — {t(`nav.${child.labelKey}`)}
                                 </Link>
                               </li>
                             ))}

@@ -1,12 +1,12 @@
 export const contact = {
   name: "Lydia Szubert",
-  email: "info@wildflowertattoo.nl",
+  email: "lydia.szubert@gmail.com",
   phone: "+31636306144",
   whatsappUrl: "https://wa.me/31636306144",
   // Social URLs — update with real handles
-  instagram: "https://instagram.com/wildflowertattoo.nl",
-  tiktok: "https://tiktok.com/@wildflowertattoo",
-  facebook: "https://www.facebook.com/wildflowertattoo.nl",
+  instagram: "https://www.instagram.com/delftbluetattoo/",
+  tiktok: "https://www.tiktok.com/@delftbluetattoo",
+  facebook: "https://www.facebook.com/profile.php?id=61581362120507",
   // Studio
   studio: "Sapphire Ink Delft",
   addressLine1: "Molslaan 2",

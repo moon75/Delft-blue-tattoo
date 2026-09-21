@@ -17,7 +17,7 @@ type LocaleContextType = {
 };
 
 const LocaleContext = createContext<LocaleContextType | null>(null);
-const STORAGE_KEY = "wildflower-locale";
+const STORAGE_KEY = "delftblue-locale";
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");

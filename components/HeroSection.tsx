@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
-import heroImage from "@/src/assets/images/wildflowertattoolydiaszubert new homepage image.webp";
+import heroImage from "@/src/assets/images/hero.jpg";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -24,7 +24,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section style={{ background: "linear-gradient(to bottom, #F7F7F5 0%, #F7F7F5 55%, #ffffff 55%, #ffffff 100%)" }}>
+    <section style={{ background: "linear-gradient(to bottom, #E9ECF3 0%, #E9ECF3 55%, #ffffff 55%, #ffffff 100%)" }}>
       <div className="px-6 pt-8 md:pt-10 pb-8 md:pb-10 max-w-5xl mx-auto">
         <motion.h1
           className="text-center font-androgy leading-[1] tracking-tight text-sage"
@@ -33,7 +33,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease, delay: 0.15 }}
         >
-          Wild Flower Tattoo
+          Delft Blue Tattoo
         </motion.h1>
 
         <motion.div
@@ -46,13 +46,13 @@ export default function HeroSection() {
           {heroUrl ? (
             <img
               src={heroUrl}
-              alt="Wildflower tattoo artist at work"
+              alt="Placeholder image"
               className="w-full h-full object-cover"
             />
           ) : (
             <Image
               src={heroImage}
-              alt="Wildflower tattoo artist at work"
+              alt="Placeholder image"
               priority
               fill
               className="object-cover"

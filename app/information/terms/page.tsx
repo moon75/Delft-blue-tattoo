@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import botanicalImg from "@/src/assets/images/colourfulfemininebotanicaltattoo.jpeg";
-import cherryImg from "@/src/assets/images/colourcherrytattoorealism.jpeg";
-import birdImg from "@/src/assets/images/colourrealismbirdtattoo.JPG";
+import botanicalImg from "@/src/assets/images/stock-9.jpg";
+import cherryImg from "@/src/assets/images/stock-1.jpg";
+import birdImg from "@/src/assets/images/stock-2.jpg";
 import { useLocale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
@@ -84,7 +84,7 @@ export default function TermsPage() {
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[300px]">
                 <Image
                   src={botanicalImg}
-                  alt="Colourful botanical tattoo by Lydia Szubert"
+                  alt="Placeholder image"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 280px, 90vw"
                 />
@@ -179,7 +179,7 @@ export default function TermsPage() {
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[320px] w-full">
                 <Image
                   src={cherryImg}
-                  alt="Cherry colour realism tattoo by Lydia Szubert"
+                  alt="Placeholder image"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 320px, 90vw"
                 />
@@ -214,7 +214,7 @@ export default function TermsPage() {
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[300px]">
                 <Image
                   src={birdImg}
-                  alt="Magpie colour realism tattoo by Lydia Szubert"
+                  alt="Placeholder image"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 280px, 90vw"
                 />

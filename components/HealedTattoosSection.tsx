@@ -7,14 +7,14 @@ import { useLocale } from "@/lib/i18n";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 
-import healed1 from "@/src/assets/images/healedmicrocolourrealismtattoo.JPG";
-import healed2 from "@/src/assets/images/colourcherrytattoorealism.jpeg";
-import healed3 from "@/src/assets/images/colourrealismbotanicalpoppytattoo.JPG";
-import healed4 from "@/src/assets/images/daffodilcolourealismtattoo.jpeg";
-import healed5 from "@/src/assets/images/realismcolourlimebotanicaltatoo.JPG";
-import healed6 from "@/src/assets/images/poppytattooexample1.jpeg";
-import healed7 from "@/src/assets/images/colourfulfemininebotanicaltattoo.jpeg";
-import healed8 from "@/src/assets/images/botanicaldandilionflowertattoo.jpeg";
+import healed1 from "@/src/assets/images/stock-1.jpg";
+import healed2 from "@/src/assets/images/stock-2.jpg";
+import healed3 from "@/src/assets/images/stock-3.jpg";
+import healed4 from "@/src/assets/images/stock-4.jpg";
+import healed5 from "@/src/assets/images/stock-5.jpg";
+import healed6 from "@/src/assets/images/stock-6.jpg";
+import healed7 from "@/src/assets/images/stock-7.jpg";
+import healed8 from "@/src/assets/images/stock-8.jpg";
 
 const staticSlides = [healed1, healed2, healed3, healed4, healed5, healed6, healed7, healed8];
 

@@ -21,8 +21,8 @@ const cormorant = Cormorant({
 });
 
 export const metadata: Metadata = {
-  title: "Wildflower Tattoo — Lydia Szubert",
-  description: "Bespoke colour realism tattoos by Lydia Szubert",
+  title: "Delft Blue Tattoo",
+  description: "Tattoo studio in Delft",
 };
 
 export default function RootLayout({

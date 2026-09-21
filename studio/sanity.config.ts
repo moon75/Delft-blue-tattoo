@@ -4,9 +4,9 @@ import { visionTool } from "@sanity/vision";
 import { schema } from "./sanity/schemas";
 
 export default defineConfig({
-  name: "wildflower-tattoo",
-  title: "Wildflower Tattoo Studio",
-  projectId: "wkwwiwo5",
+  name: "delft-blue-tattoo",
+  title: "Delft Blue Tattoo Studio",
+  projectId: "your-project-id",
   dataset: "production",
   plugins: [
     structureTool(),

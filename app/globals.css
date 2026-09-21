@@ -11,11 +11,11 @@
 }
 
 :root {
-  --background: #f7f7f5;
-  --foreground: #2b2820;
-  --sage: #869a4e;
-  --moss: #bbc69c;
-  --cream: #fef0d1;
+  --background: #e9ecf3;
+  --foreground: #2f269b;
+  --sage: #5e73c6;
+  --moss: #b4c0e6;
+  --cream: #e9ecf3;
   --font-androgy: "Androgy", serif;
 }
 
@@ -85,3 +85,7 @@ body {
     transform: scaleX(1);
   }
 }
+
+/* Heading colours by pane background */
+.bg-white h1, .bg-white h2 { color: #280f62; }
+.bg-bone h1, .bg-bone h2, .bg-moss h1, .bg-moss h2 { color: #2f269b; }

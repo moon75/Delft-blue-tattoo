@@ -9,9 +9,9 @@ import { contact } from "@/lib/contact";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 
-import customImg  from "@/src/assets/images/colourrealismbirdtattoo.JPG";
-import coverupImg from "@/src/assets/images/coveruptattoo.jpeg";
-import correctImg from "@/src/assets/images/blackandgreyrealismportraittattoo.JPG";
+import customImg  from "@/src/assets/images/stock-5.jpg";
+import coverupImg from "@/src/assets/images/stock-6.jpg";
+import correctImg from "@/src/assets/images/stock-7.jpg";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -19,44 +19,44 @@ const staticServices = [
   {
     key: "custom" as const,
     img: customImg,
-    title_en: "Custom Pieces",
-    title_nl: "Op maat gemaakte tattoos",
-    subtitle_en: "Bespoke tattoos designed around your idea",
-    subtitle_nl: "Op maat ontworpen tattoos rond jouw idee",
-    body_en: "I specialise in bringing unique tattoo concepts to life — from small delicate details to large colour realism projects. Every custom piece is drawn specifically for you, with attention to placement, composition and longevity.",
-    body_nl: "Ik ben gespecialiseerd in het tot leven brengen van unieke tattoo-concepten — van kleine delicate details tot grote kleur realisme projecten. Elk aangepast stuk wordt speciaal voor jou getekend, met aandacht voor plaatsing, compositie en duurzaamheid.",
+    title_en: "Service",
+    title_nl: "Dienst",
+    subtitle_en: "Short description",
+    subtitle_nl: "Korte omschrijving",
+    body_en: "Placeholder text. Content coming soon.",
+    body_nl: "Tijdelijke tekst. Inhoud volgt binnenkort.",
     href: contact.whatsappUrl,
     external: true,
-    cta_en: "Start a conversation",
-    cta_nl: "Stuur een bericht",
+    cta_en: "Learn more",
+    cta_nl: "Meer info",
   },
   {
     key: "coverup" as const,
     img: coverupImg,
-    title_en: "Cover Ups",
-    title_nl: "Coverups",
-    subtitle_en: "Transform an old tattoo into something new",
-    subtitle_nl: "Verander een oude tattoo in iets nieuws",
-    body_en: "Cover up tattoos require more time and preparation than a standard tattoo. I will assess your existing tattoo and design a new piece that works with the original, making the most of what is already there.",
-    body_nl: "Coverup tattoos vereisen meer tijd en voorbereiding dan een standaard tattoo. Ik beoordeel je bestaande tattoo en ontwerp een nieuw stuk dat werkt met het origineel, het maximale uit wat er al is haalt.",
+    title_en: "Service",
+    title_nl: "Dienst",
+    subtitle_en: "Short description",
+    subtitle_nl: "Korte omschrijving",
+    body_en: "Placeholder text. Content coming soon.",
+    body_nl: "Tijdelijke tekst. Inhoud volgt binnenkort.",
     href: "/portfolio?cat=coverup",
     external: false,
-    cta_en: "View coverup portfolio",
-    cta_nl: "Bekijk coverup portfolio",
+    cta_en: "Learn more",
+    cta_nl: "Meer info",
   },
   {
     key: "correct" as const,
     img: correctImg,
-    title_en: "Improve & Correct",
-    title_nl: "Verbeteren & Corrigeren",
-    subtitle_en: "Refresh or rework existing tattoos",
-    subtitle_nl: "Bestaande tattoos opfrissen of herwerken",
-    body_en: "I can make improvements to tattoos that have faded, spread or lost detail over time. Depending on the existing tattoo, options range from a simple touch-up to a full rework. Laser sessions are sometimes recommended first for the best results.",
-    body_nl: "Ik kan verbeteringen aanbrengen aan tattoos die in de loop der tijd zijn vervaagd, uitgespreid of detail hebben verloren. Afhankelijk van de bestaande tattoo variëren de opties van een eenvoudige touch-up tot een volledige herwerking.",
+    title_en: "Service",
+    title_nl: "Dienst",
+    subtitle_en: "Short description",
+    subtitle_nl: "Korte omschrijving",
+    body_en: "Placeholder text. Content coming soon.",
+    body_nl: "Tijdelijke tekst. Inhoud volgt binnenkort.",
     href: "/portfolio?cat=coverup",
     external: false,
-    cta_en: "View coverup portfolio",
-    cta_nl: "Bekijk coverup portfolio",
+    cta_en: "Learn more",
+    cta_nl: "Meer info",
   },
 ];
 

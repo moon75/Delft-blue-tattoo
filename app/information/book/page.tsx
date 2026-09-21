@@ -10,17 +10,17 @@ import { sanityClient } from "@/lib/sanity";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-import poppy1 from "@/src/assets/images/poppytattooexample1.jpeg";
-import poppy2 from "@/src/assets/images/poppytatooexample2.jpeg";
-import poppy3 from "@/src/assets/images/poppytatooexample3.jpeg";
-import poppy4 from "@/src/assets/images/poppy4tattooexample.jpeg";
-import poppy5 from "@/src/assets/images/poppy5tattooexample.jpeg";
-import poppy6 from "@/src/assets/images/poppy6tattooexample.jpeg";
+import poppy1 from "@/src/assets/images/stock-3.jpg";
+import poppy2 from "@/src/assets/images/stock-4.jpg";
+import poppy3 from "@/src/assets/images/stock-5.jpg";
+import poppy4 from "@/src/assets/images/stock-6.jpg";
+import poppy5 from "@/src/assets/images/stock-7.jpg";
+import poppy6 from "@/src/assets/images/stock-8.jpg";
 
-import placement1 from "@/src/assets/images/Takingtattoophoto1.png";
-import placement2 from "@/src/assets/images/Takingtattoophoto2.png";
-import placement3 from "@/src/assets/images/takingtattoophoto3.png";
-import placement4 from "@/src/assets/images/takingtattoophoto4.png";
+import placement1 from "@/src/assets/images/stock-9.jpg";
+import placement2 from "@/src/assets/images/stock-1.jpg";
+import placement3 from "@/src/assets/images/stock-2.jpg";
+import placement4 from "@/src/assets/images/stock-3.jpg";
 
 const goodRefs = [poppy1, poppy2, poppy3];
 const moreRefs = [poppy4, poppy5, poppy6];

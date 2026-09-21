@@ -7,12 +7,12 @@ import { useState, useEffect } from "react";
 import { useLocale } from "@/lib/i18n";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
-import microImg from "@/src/assets/images/healedmicrocolourrealismtattoo.JPG";
-import animalImg from "@/src/assets/images/colourrealismbirdtattoo.JPG";
-import coverupImg from "@/src/assets/images/coveruptattoo.jpeg";
-import botanicalImg from "@/src/assets/images/colourrealismbotanicalpoppytattoo.JPG";
-import portraitImg from "@/src/assets/images/blackandgreyrealismportraittattoo.JPG";
-import blackGreyImg from "@/src/assets/images/blackandgreyealismtattoo-tiger.JPG";
+import microImg from "@/src/assets/images/stock-9.jpg";
+import animalImg from "@/src/assets/images/stock-1.jpg";
+import coverupImg from "@/src/assets/images/stock-2.jpg";
+import botanicalImg from "@/src/assets/images/stock-3.jpg";
+import portraitImg from "@/src/assets/images/stock-4.jpg";
+import blackGreyImg from "@/src/assets/images/stock-5.jpg";
 
 type SpecKey = "micro" | "animal" | "coverup" | "botanical" | "portrait" | "blackGrey";
 
