@@ -134,7 +134,7 @@ function CategoryNav({
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="flex items-start gap-2 text-ink/70 hover:text-sage text-sm leading-snug group"
+              className="flex items-start gap-2 text-ink/90 hover:text-sage text-sm leading-snug group"
             >
               <span className="mt-[3px] shrink-0 text-sage/60 group-hover:text-sage transition-colors">
                 —
@@ -177,7 +177,7 @@ function QAGroup({ heading, items }: { heading: string; items: QAPair[] }) {
             </p>
             <div className="flex flex-col gap-3">
               {item.a.split("\n\n").map((para, i) => (
-                <p key={i} className="text-ink/75 leading-relaxed text-[15px]">
+                <p key={i} className="text-ink/90 leading-relaxed text-[15px]">
                   {para}
                 </p>
               ))}

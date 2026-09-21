@@ -46,7 +46,7 @@ export default function AboutSection() {
               {heading}
             </motion.h2>
 
-            <div className="space-y-5 text-ink/80 text-base md:text-[17px] leading-relaxed font-sans">
+            <div className="space-y-5 text-ink/90 text-base md:text-[17px] leading-relaxed font-sans">
               {[p1, p2, p3, p4].filter(Boolean).map((p, i) => (
                 <motion.p
                   key={i}

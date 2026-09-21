@@ -75,9 +75,9 @@ export default function TermsPage() {
                 ))}
               </h1>
               <div className="mt-3 mb-4 h-px w-24 bg-sage/40" />
-              <p className="text-ink/50 text-sm italic mb-8">{t("terms.lastUpdated")}</p>
+              <p className="text-ink/90 text-sm italic mb-8">{t("terms.lastUpdated")}</p>
 
-              <p className="text-ink/75 leading-relaxed text-[15px] mb-8">
+              <p className="text-ink/90 leading-relaxed text-[15px] mb-8">
                 {intro}
               </p>
 
@@ -114,7 +114,7 @@ export default function TermsPage() {
                       >
                         {item.title}
                       </h2>
-                      <p className="text-ink/70 leading-relaxed text-[15px]">{item.text}</p>
+                      <p className="text-ink/90 leading-relaxed text-[15px]">{item.text}</p>
                     </div>
                   </div>
                 </FadeInItem>
@@ -140,7 +140,7 @@ export default function TermsPage() {
               {t("terms.doNotHeading")}
             </h2>
             <div className="mt-4 mx-auto h-px w-32 bg-sage/30" />
-            <p className="mt-4 text-ink/60 text-[15px] max-w-xl mx-auto leading-relaxed">
+            <p className="mt-4 text-ink/90 text-[15px] max-w-xl mx-auto leading-relaxed">
               {t("terms.doNotIntro")}
             </p>
           </FadeIn>
@@ -168,7 +168,7 @@ export default function TermsPage() {
                       >
                         {item.title}
                       </h3>
-                      <p className="text-ink/70 leading-relaxed text-[15px]">{item.text}</p>
+                      <p className="text-ink/90 leading-relaxed text-[15px]">{item.text}</p>
                     </div>
                   </div>
                 </FadeInItem>
@@ -207,7 +207,7 @@ export default function TermsPage() {
                 {t("terms.depositHeading")}
               </h2>
               <div className="mt-3 mb-6 h-px w-24 bg-sage/40" />
-              <p className="text-ink/75 leading-relaxed text-[15px] mb-8">
+              <p className="text-ink/90 leading-relaxed text-[15px] mb-8">
                 {t("terms.depositIntro")}
               </p>
 
@@ -232,7 +232,7 @@ export default function TermsPage() {
                     >
                       {i + 1}.
                     </span>
-                    <p className="text-ink/70 leading-relaxed text-[15px]">{rule}</p>
+                    <p className="text-ink/90 leading-relaxed text-[15px]">{rule}</p>
                   </div>
                 </FadeInItem>
               ))}

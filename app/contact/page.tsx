@@ -51,7 +51,7 @@ export default function ContactPage() {
             Contact
           </motion.h1>
           <motion.p
-            className="mt-4 text-ink/55 text-[15px] max-w-lg leading-relaxed"
+            className="mt-4 text-ink/90 text-[15px] max-w-lg leading-relaxed"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.15 }}
@@ -84,7 +84,7 @@ export default function ContactPage() {
                 />
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.22em] uppercase text-ink/50 select-none">
+                  <label className="text-[11px] tracking-[0.22em] uppercase text-ink/90 select-none">
                     Message
                   </label>
                   <textarea
@@ -139,19 +139,19 @@ export default function ContactPage() {
                   <WhatsAppIcon className="h-4 w-4" />
                   Message on WhatsApp
                 </a>
-                <p className="text-ink/50 text-[13px]">{settings.phone}</p>
+                <p className="text-ink/90 text-[13px]">{settings.phone}</p>
               </div>
 
               {/* Email */}
               <InfoBlock label="Email">
-                <a href={`mailto:${settings.email}`} className="text-ink/75 hover:text-sage transition-colors text-[15px]">
+                <a href={`mailto:${settings.email}`} className="text-ink/90 hover:text-sage transition-colors text-[15px]">
                   {settings.email}
                 </a>
               </InfoBlock>
 
               {/* Address */}
               <InfoBlock label="Studio">
-                <address className="not-italic text-ink/75 text-[15px] leading-relaxed">
+                <address className="not-italic text-ink/90 text-[15px] leading-relaxed">
                   <strong className="text-ink/90 font-normal">{settings.studio}</strong><br />
                   {settings.addressLine1}<br />
                   {settings.addressLine2}, {settings.addressLine3}<br />
@@ -169,9 +169,9 @@ export default function ContactPage() {
 
               {/* Hours */}
               <InfoBlock label="Working Hours">
-                <div className="text-ink/75 text-[15px] leading-relaxed">
+                <div className="text-ink/90 text-[15px] leading-relaxed">
                   <p>Wed – Thursday &nbsp;·&nbsp; 10:00–17:00</p>
-                  <p>Sunday &nbsp;·&nbsp; 10:00–17:00</p>
+                  <p>Saturday &nbsp;·&nbsp; 10:00–17:00</p>
                 </div>
               </InfoBlock>
 
@@ -188,7 +188,7 @@ export default function ContactPage() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 text-ink/65 hover:text-sage transition-colors text-[14px]"
+                      className="inline-flex items-center gap-2.5 text-ink/90 hover:text-sage transition-colors text-[14px]"
                     >
                       <Icon />
                       {label}
@@ -224,7 +224,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="text-[11px] tracking-[0.22em] uppercase text-ink/50 select-none">
+      <label htmlFor={name} className="text-[11px] tracking-[0.22em] uppercase text-ink/90 select-none">
         {label}
       </label>
       <input

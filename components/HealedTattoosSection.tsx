@@ -157,7 +157,7 @@ export default function HealedTattoosSection() {
         </motion.div>
 
         <motion.p
-          className="mt-10 md:mt-12 mx-auto text-ink/75 text-sm md:text-[15px] leading-relaxed font-sans max-w-3xl text-center"
+          className="mt-10 md:mt-12 mx-auto text-ink/90 text-sm md:text-[15px] leading-relaxed font-sans max-w-3xl text-center"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

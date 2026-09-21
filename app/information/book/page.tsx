@@ -83,7 +83,7 @@ export default function BookPage() {
               >
                 {step(1, "heading")}
               </h2>
-              <p className="text-ink/75 leading-relaxed text-[15px] mb-4">
+              <p className="text-ink/90 leading-relaxed text-[15px] mb-4">
                 {t("book.step1Intro")}
               </p>
               <ul className="flex flex-col gap-2 mb-5">
@@ -94,13 +94,13 @@ export default function BookPage() {
                   t("book.step1Bullet4"),
                   t("book.step1Bullet5"),
                 ].map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2 text-ink/75 text-[15px]">
+                  <li key={bullet} className="flex items-start gap-2 text-ink/90 text-[15px]">
                     <span className="text-sage mt-[3px] shrink-0">✶</span>
                     {bullet}
                   </li>
                 ))}
               </ul>
-              <p className="text-ink/70 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
+              <p className="text-ink/90 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
                 {t("book.step1Footer")}
               </p>
 
@@ -134,10 +134,10 @@ export default function BookPage() {
               >
                 {step(2, "heading")}
               </h2>
-              <p className="text-ink/75 leading-relaxed text-[15px] mb-5">
+              <p className="text-ink/90 leading-relaxed text-[15px] mb-5">
                 {t("book.step2Text")}
               </p>
-              <p className="text-ink/60 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
+              <p className="text-ink/90 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
                 {t("book.step2Note")}
               </p>
             </FadeIn>
@@ -165,7 +165,7 @@ export default function BookPage() {
 
           {/* Bad reference examples — too broad */}
           <FadeIn className="max-w-xl ml-auto">
-            <p className="text-[11px] tracking-[0.25em] uppercase text-ink/50 mb-3 flex items-center gap-2">
+            <p className="text-[11px] tracking-[0.25em] uppercase text-ink/90 mb-3 flex items-center gap-2">
               <span className="text-red-400 font-bold text-base">✕</span> Too broad — mixed styles
             </p>
             <div className="grid grid-cols-3 gap-3">
@@ -204,7 +204,7 @@ export default function BookPage() {
                 {t("book.photosLabel")}
               </h2>
               <div className="h-px w-20 bg-sage/40 mb-5" />
-              <p className="text-ink/75 leading-relaxed text-[15px] mb-4">
+              <p className="text-ink/90 leading-relaxed text-[15px] mb-4">
                 {t("book.step3Intro")}
               </p>
               <ul className="flex flex-col gap-2">
@@ -214,13 +214,13 @@ export default function BookPage() {
                   t("book.step3Bullet3"),
                   t("book.step3Bullet4"),
                 ].map((bullet) => (
-                  <li key={bullet} className="flex items-start gap-2 text-ink/70 text-[14px]">
+                  <li key={bullet} className="flex items-start gap-2 text-ink/90 text-[14px]">
                     <span className="text-sage/60 mt-[3px] shrink-0">—</span>
                     {bullet}
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-ink/50 text-[13px] italic">
+              <p className="mt-4 text-ink/90 text-[13px] italic">
                 {t("book.step3Footer")}
               </p>
             </FadeIn>
@@ -230,7 +230,7 @@ export default function BookPage() {
               <div className="grid grid-cols-2 gap-6">
                 {/* Wrong column */}
                 <div>
-                  <p className="text-[11px] tracking-[0.25em] uppercase text-ink/50 mb-3 flex items-center gap-2">
+                  <p className="text-[11px] tracking-[0.25em] uppercase text-ink/90 mb-3 flex items-center gap-2">
                     <span className="text-red-400 font-bold text-base">✕</span> Avoid
                   </p>
                   <div className="flex flex-col gap-3">
@@ -251,7 +251,7 @@ export default function BookPage() {
 
                 {/* Right column */}
                 <div>
-                  <p className="text-[11px] tracking-[0.25em] uppercase text-ink/50 mb-3 flex items-center gap-2">
+                  <p className="text-[11px] tracking-[0.25em] uppercase text-ink/90 mb-3 flex items-center gap-2">
                     <span className="text-sage font-bold text-base">✓</span> Ideal
                   </p>
                   <div className="flex flex-col gap-3">
@@ -293,7 +293,7 @@ export default function BookPage() {
               >
                 {step(4, "heading")}
               </h2>
-              <p className="text-ink/75 leading-relaxed text-[15px]">
+              <p className="text-ink/90 leading-relaxed text-[15px]">
                 {t("book.step4Text")}
               </p>
             </FadeIn>
@@ -311,10 +311,10 @@ export default function BookPage() {
               >
                 {step(5, "heading")}
               </h2>
-              <p className="text-ink/75 leading-relaxed text-[15px] mb-4">
+              <p className="text-ink/90 leading-relaxed text-[15px] mb-4">
                 {t("book.step5Text")}
               </p>
-              <p className="text-ink/55 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
+              <p className="text-ink/90 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
                 ✶ {t("book.step5Note")}
               </p>
             </FadeIn>

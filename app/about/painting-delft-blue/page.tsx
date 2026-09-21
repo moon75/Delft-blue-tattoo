@@ -30,7 +30,7 @@ export default function PaintingDelftBluePage() {
         </motion.h1>
         <div className="mt-3 h-px w-20 bg-sage/30" />
 
-        <div className="mt-10 space-y-5 text-ink/80 text-base md:text-[17px] leading-relaxed font-sans">
+        <div className="mt-10 space-y-5 text-ink/90 text-base md:text-[17px] leading-relaxed font-sans">
           <p>{t("painting.p1")}</p>
           <p>{t("painting.p2")}</p>
           <p>{t("painting.p3")}</p>

@@ -119,7 +119,7 @@ export default function SpecializationsSection() {
             {[t("specializations.intro1"), t("specializations.intro2")].map((p, i) => (
               <motion.p
                 key={i}
-                className="mt-5 text-ink/80 text-sm md:text-[15px] leading-relaxed font-sans"
+                className="mt-5 text-ink/90 text-sm md:text-[15px] leading-relaxed font-sans"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

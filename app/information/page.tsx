@@ -16,7 +16,7 @@ export default function InformationPage() {
         Information
       </motion.h1>
       <motion.p
-        className="mt-2 text-ink/70"
+        className="mt-2 text-ink/90"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease, delay: 0.1 }}

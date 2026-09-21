@@ -27,7 +27,7 @@ const config: Config = {
           dark: "#B4C0E6",
           light: "#FFFFFF",
         },
-        ink: "#2F269B",
+        ink: "#280F62",
         // Header menu
         menu: "#280F62",
         // WhatsApp brand

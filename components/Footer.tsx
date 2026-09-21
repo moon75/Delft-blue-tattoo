@@ -63,9 +63,9 @@ export default function Footer() {
                     <WhatsAppIcon className="h-4 w-4" />
                     Chat on WhatsApp
                   </motion.a>
-                  <a href={`tel:${settings.phone}`} className="text-ink/80 text-sm">{settings.phone}</a>
+                  <a href={`tel:${settings.phone}`} className="text-ink/90 text-sm">{settings.phone}</a>
                 </div>
-                <p className="mt-4 text-sm text-ink/70 italic">— Artist name</p>
+                <p className="mt-4 text-sm text-ink/90 italic">— Artist name</p>
               </div>
             </motion.div>
           </div>
@@ -98,7 +98,7 @@ export default function Footer() {
               variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } } }}
             >
               <h4 className="text-sage mb-3" style={{ fontFamily: "var(--font-catamaran), sans-serif", fontSize: "1.2rem", fontWeight: "normal" }}>{t("footer.socials")}</h4>
-              <ul className="flex flex-col gap-2 text-ink/80">
+              <ul className="flex flex-col gap-2 text-ink/90">
                 {[{ href: settings.instagram, label: "Instagram", Icon: InstagramIcon }, { href: settings.tiktok, label: "TikTok", Icon: TikTokIcon }, { href: settings.facebook, label: "Facebook", Icon: FacebookIcon }].map(({ href, label, Icon }) => (
                   <li key={label}>
                     <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-sage transition-colors">
@@ -115,7 +115,7 @@ export default function Footer() {
               variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } } }}
             >
               <h4 className="text-sage mb-3" style={{ fontFamily: "var(--font-catamaran), sans-serif", fontSize: "1.2rem", fontWeight: "normal" }}>{t("footer.location")}</h4>
-              <address className="not-italic text-ink/80 leading-relaxed">
+              <address className="not-italic text-ink/90 leading-relaxed">
                 {settings.studio}<br />{settings.addressLine1}<br />{settings.addressLine2}<br />{settings.addressLine3}
               </address>
             </motion.div>
@@ -126,7 +126,7 @@ export default function Footer() {
               variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } } }}
             >
               <h4 className="text-sage mb-3" style={{ fontFamily: "var(--font-catamaran), sans-serif", fontSize: "1.2rem", fontWeight: "normal" }}>{t("footer.workingHours")}</h4>
-              <div className="text-ink/80 leading-relaxed">
+              <div className="text-ink/90 leading-relaxed">
                 <p>{t("footer.daysOpen1")}</p>
                 <p>{t("footer.hoursOpen")}</p>
                 <p className="mt-2">{t("footer.daysOpen2")}</p>
@@ -137,7 +137,7 @@ export default function Footer() {
 
           {/* Legal */}
           <motion.div
-            className="mt-10 pt-5 border-t border-sage/20 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-ink/60"
+            className="mt-10 pt-5 border-t border-sage/20 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-ink/90"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

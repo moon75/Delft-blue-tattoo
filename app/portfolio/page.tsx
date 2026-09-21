@@ -203,7 +203,7 @@ export default function PortfolioPage() {
             Interested in a custom piece?
           </motion.h2>
           <motion.p
-            className="text-ink/60 text-[15px] max-w-md leading-relaxed"
+            className="text-ink/90 text-[15px] max-w-md leading-relaxed"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

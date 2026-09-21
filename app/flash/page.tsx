@@ -25,11 +25,11 @@ export default function FlashPage() {
         </motion.h1>
         <div className="mt-3 h-px w-20 bg-sage/30" />
 
-        <div className="mt-10 space-y-5 text-ink/80 text-base md:text-[17px] leading-relaxed font-sans">
+        <div className="mt-10 space-y-5 text-ink/90 text-base md:text-[17px] leading-relaxed font-sans">
           <p>{t("flash.p1")}</p>
           <p>{t("flash.p2")}</p>
           <p>{t("flash.p3")}</p>
-          <p className="bg-white border border-sage/15 rounded-xl p-5 md:p-6 text-ink/75">
+          <p className="bg-white border border-sage/15 rounded-xl p-5 md:p-6 text-ink/90">
             <strong className="font-semibold text-sage">{t("flash.warningLabel")}</strong>
             {t("flash.warning")}
           </p>

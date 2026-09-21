@@ -100,7 +100,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.6, ease, delay: 0.15 }}
           />
           <motion.p
-            className="mt-5 text-ink/60 text-[15px] max-w-xl mx-auto leading-relaxed"
+            className="mt-5 text-ink/90 text-[15px] max-w-xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -175,7 +175,7 @@ export default function ServicesSection() {
 
                 {/* Body */}
                 <div className="mt-5 flex flex-col flex-1 gap-4">
-                  <p className="text-ink/70 text-[14px] md:text-[15px] leading-relaxed flex-1">
+                  <p className="text-ink/90 text-[14px] md:text-[15px] leading-relaxed flex-1">
                     {body}
                   </p>
                   {service.external ? (

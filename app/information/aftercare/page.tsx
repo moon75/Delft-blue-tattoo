@@ -121,7 +121,7 @@ export default function AftercarePage() {
               How to Prepare
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
-            <p className="mt-4 text-ink/55 text-[13px] italic">Last updated 2025</p>
+            <p className="mt-4 text-ink/90 text-[13px] italic">Last updated 2025</p>
           </FadeIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 lg:gap-16 items-start">
@@ -137,7 +137,7 @@ export default function AftercarePage() {
                     >
                       {i + 1}.
                     </span>
-                    <p className="text-ink/75 leading-relaxed text-[15px]">{step}</p>
+                    <p className="text-ink/90 leading-relaxed text-[15px]">{step}</p>
                   </div>
                 </FadeInItem>
               ))}
@@ -153,7 +153,7 @@ export default function AftercarePage() {
                   sizes="320px"
                 />
               </div>
-              <p className="mt-4 text-ink/45 text-[12px] italic text-center leading-snug">
+              <p className="mt-4 text-ink/90 text-[12px] italic text-center leading-snug">
                 Stay hydrated and moisturise daily in the week before your appointment.
               </p>
             </FadeIn>
@@ -173,7 +173,7 @@ export default function AftercarePage() {
               After Care
             </h2>
             <div className="mt-4 mx-auto h-px w-20 bg-sage/30" />
-            <p className="mt-5 text-ink/65 text-[15px] max-w-xl mx-auto leading-relaxed">
+            <p className="mt-5 text-ink/90 text-[15px] max-w-xl mx-auto leading-relaxed">
               A tattoo is a wound and can get infected. It takes on average 6 weeks for a tattoo to heal. The following steps will ensure your tattoo heals well.
             </p>
           </FadeIn>
@@ -190,7 +190,7 @@ export default function AftercarePage() {
                     >
                       {i + 1}.
                     </span>
-                    <p className="text-ink/75 leading-relaxed text-[15px]">{step}</p>
+                    <p className="text-ink/90 leading-relaxed text-[15px]">{step}</p>
                   </div>
                 </FadeInItem>
               ))}
@@ -205,7 +205,7 @@ export default function AftercarePage() {
                   sizes="280px"
                 />
               </div>
-              <p className="mt-3 text-ink/45 text-[12px] italic text-center">
+              <p className="mt-3 text-ink/90 text-[12px] italic text-center">
                 Recommended: Uni Cura antibacterial soap
               </p>
             </FadeIn>
@@ -242,7 +242,7 @@ export default function AftercarePage() {
               <FadeIn delay={0.1}>
                 <div className="flex flex-col gap-4">
                   {importantInfo.map((text: string, i: number) => (
-                    <p key={i} className="flex items-start gap-3 text-ink/70 text-[15px] leading-relaxed">
+                    <p key={i} className="flex items-start gap-3 text-ink/90 text-[15px] leading-relaxed">
                       <span className="text-sage/60 shrink-0 mt-[3px]">—</span>
                       {text}
                     </p>
@@ -259,7 +259,7 @@ export default function AftercarePage() {
                 </h3>
                 <div className="grid grid-cols-2 gap-x-8 gap-y-2">
                   {avoidItems.map((item: string) => (
-                    <div key={item} className="flex items-start gap-2 text-ink/70 text-[14px]">
+                    <div key={item} className="flex items-start gap-2 text-ink/90 text-[14px]">
                       <span className="text-sage/50 shrink-0 mt-1">✕</span>
                       {item}
                     </div>
@@ -289,7 +289,7 @@ export default function AftercarePage() {
               <FadeInItem key={i}>
                 <div className="flex items-start gap-4 py-4 border-b border-sage/10 last:border-0">
                   <span className="w-2 h-2 rounded-full bg-sage/50 shrink-0 mt-[6px]" />
-                  <p className="text-ink/70 text-[15px] leading-relaxed">{text}</p>
+                  <p className="text-ink/90 text-[15px] leading-relaxed">{text}</p>
                 </div>
               </FadeInItem>
             ))}
@@ -308,7 +308,7 @@ export default function AftercarePage() {
               Day Session Schedule
             </h2>
             <div className="mt-4 mx-auto h-px w-20 bg-sage/30" />
-            <p className="mt-4 text-ink/55 text-[14px]">Full day sessions typically run from 10:00 to 16:30.</p>
+            <p className="mt-4 text-ink/90 text-[14px]">Full day sessions typically run from 10:00 to 16:30.</p>
           </FadeIn>
 
           <FadeInStagger className="flex flex-col" stagger={0.08}>
@@ -323,7 +323,7 @@ export default function AftercarePage() {
                   </span>
                   <div className="flex items-start gap-3 pt-0.5">
                     <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-sage/40 mt-[6px]" />
-                    <p className="text-ink/75 text-[15px] leading-relaxed">{item.note}</p>
+                    <p className="text-ink/90 text-[15px] leading-relaxed">{item.note}</p>
                   </div>
                 </div>
               </FadeInItem>
@@ -353,12 +353,12 @@ export default function AftercarePage() {
               >
                 {settings.studio}
               </h3>
-              <address className="not-italic text-ink/75 text-[15px] leading-relaxed mb-5">
+              <address className="not-italic text-ink/90 text-[15px] leading-relaxed mb-5">
                 {settings.addressLine1}<br />
                 {settings.addressLine2}, {settings.addressLine3}<br />
                 Netherlands
               </address>
-              <p className="text-ink/70 text-[15px] leading-relaxed mb-4">
+              <p className="text-ink/90 text-[15px] leading-relaxed mb-4">
                 Sapphire Ink is just a 5 minute walk from Delft Central Station — right in front of the HEMA in the city centre. I strongly recommend coming by public transport as parking in Delft is expensive and fines are strictly enforced.
               </p>
               <a
@@ -373,11 +373,11 @@ export default function AftercarePage() {
 
             <FadeIn delay={0.15}>
               <div className="bg-sage/8 border border-sage/15 rounded-xl p-6 md:p-8">
-                <p className="text-ink/50 text-[11px] tracking-[0.22em] uppercase mb-3">Coming by car</p>
-                <p className="text-ink/75 text-[15px] leading-relaxed mb-5">
+                <p className="text-ink/90 text-[11px] tracking-[0.22em] uppercase mb-3">Coming by car</p>
+                <p className="text-ink/90 text-[15px] leading-relaxed mb-5">
                   The nearest parking is <strong className="text-ink/90 font-normal">Marktgarage Delft</strong> — full day rate approximately <strong className="text-ink/90 font-normal">€18</strong>. You can also park for free near IKEA Delft and walk into the city centre.
                 </p>
-                <address className="not-italic text-ink/60 text-[14px] leading-relaxed">
+                <address className="not-italic text-ink/90 text-[14px] leading-relaxed">
                   ParkerenDelft BV<br />
                   Markt, Willem Naghelstraat 1<br />
                   2612 XD Delft
@@ -392,7 +392,7 @@ export default function AftercarePage() {
       <section className="bg-bone py-12 md:py-16 border-t border-sage/10">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <FadeIn>
-            <p className="text-ink/55 text-[15px] leading-relaxed">
+            <p className="text-ink/90 text-[15px] leading-relaxed">
               Any questions about preparation or aftercare?{" "}
               <a
                 href={settings.whatsappUrl}

@@ -14,7 +14,7 @@ export default function LocaleToggle({ className = "" }: { className?: string })
       <button
         type="button"
         onClick={() => setLocale("en")}
-        className={`px-1 hover:text-sage ${locale === "en" ? "text-sage" : "text-ink/60"}`}
+        className={`px-1 hover:text-sage ${locale === "en" ? "text-sage" : "text-ink/90"}`}
         aria-pressed={locale === "en"}
       >
         EN
@@ -23,7 +23,7 @@ export default function LocaleToggle({ className = "" }: { className?: string })
       <button
         type="button"
         onClick={() => setLocale("nl")}
-        className={`px-1 hover:text-sage ${locale === "nl" ? "text-sage" : "text-ink/60"}`}
+        className={`px-1 hover:text-sage ${locale === "nl" ? "text-sage" : "text-ink/90"}`}
         aria-pressed={locale === "nl"}
       >
         NL

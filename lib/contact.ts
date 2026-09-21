@@ -9,8 +9,8 @@ export const contact = {
   facebook: "https://www.facebook.com/profile.php?id=61581362120507",
   // Studio
   studio: "Sapphire Ink Delft",
-  addressLine1: "Molslaan 2",
+  addressLine1: "Molslaan 26",
   addressLine2: "Delft",
   addressLine3: "2611BM",
-  mapsQuery: "Molslaan 2, 2611BM Delft, Netherlands",
+  mapsQuery: "Molslaan 26, 2611BM Delft, Netherlands",
 } as const;

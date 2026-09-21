@@ -11,7 +11,7 @@ import { contact } from "@/lib/contact";
 import LocaleToggle from "./LocaleToggle";
 import { WhatsAppIcon } from "./WhatsAppFloat";
 
-type NavKey = "home" | "about" | "portfolio" | "flash" | "aftercare" | "information" | "contact";
+type NavKey = "home" | "about" | "paintingDelftBlue" | "portfolio" | "flash" | "aftercare" | "information" | "contact";
 type NavItem = {
   href: string;
   key: NavKey;
@@ -20,11 +20,7 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { href: "/", key: "home" },
-  {
-    href: "/about",
-    key: "about",
-    children: [{ href: "/about/painting-delft-blue", labelKey: "paintingDelftBlue" }],
-  },
+  { href: "/about/painting-delft-blue", key: "paintingDelftBlue" },
   {
     href: "/portfolio",
     key: "portfolio",
@@ -45,6 +41,7 @@ const navItems: NavItem[] = [
       { href: "/information/terms", labelKey: "terms" },
     ],
   },
+  { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
 ];
 
@@ -85,7 +82,7 @@ export default function Header() {
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease }}
-            className="flex items-center gap-6 lg:gap-10"
+            className="flex flex-1 items-center gap-4 xl:gap-8 min-w-0"
           >
             <Link
               href="/"
@@ -104,9 +101,9 @@ export default function Header() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-6 lg:gap-9">
+            <nav className="hidden xl:flex flex-1 items-center justify-evenly">
               {navItems.map((item, i) => {
-                const active = pathname === item.href || pathname.startsWith(item.href + "/");
+                const active = item.href === "/about" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
 
                 if (item.children) {
                   return (
@@ -119,7 +116,7 @@ export default function Header() {
                     >
                       <Link
                         href={item.href}
-                        className={`flex items-center gap-1 text-[11px] tracking-[0.3em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`}
+                        className={`flex items-center gap-1 h-6 whitespace-nowrap text-[11px] tracking-[0.16em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`}
                       >
                         {t(`nav.${item.key}`)}
                         <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5 mt-px transition-transform duration-200 group-hover:rotate-180" aria-hidden>
@@ -152,7 +149,7 @@ export default function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`link-underline text-[11px] tracking-[0.3em] uppercase text-menu hover:text-sage ${active ? "is-active text-sage" : ""}`}
+                      className={`link-underline flex items-center h-6 whitespace-nowrap text-[11px] tracking-[0.16em] uppercase text-menu hover:text-sage ${active ? "is-active text-sage" : ""}`}
                     >
                       {t(`nav.${item.key}`)}
                     </Link>
