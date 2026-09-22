@@ -11,7 +11,7 @@ import { contact } from "@/lib/contact";
 import LocaleToggle from "./LocaleToggle";
 import { WhatsAppIcon } from "./WhatsAppFloat";
 
-type NavKey = "home" | "about" | "paintingDelftBlue" | "portfolio" | "flash" | "aftercare" | "information" | "contact";
+type NavKey = "home" | "about" | "portfolio" | "flash" | "aftercare" | "information" | "contact";
 type NavItem = {
   href: string;
   key: NavKey;
@@ -20,7 +20,6 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { href: "/", key: "home" },
-  { href: "/about/painting-delft-blue", key: "paintingDelftBlue" },
   {
     href: "/portfolio",
     key: "portfolio",
