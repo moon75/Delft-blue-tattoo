@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import siteLogo from "@/src/assets/images/logo-placeholder.png";
+import siteLogo from "@/src/assets/images/logo.png";
 import { useLocale } from "@/lib/i18n";
 import { contact } from "@/lib/contact";
 import LocaleToggle from "./LocaleToggle";
