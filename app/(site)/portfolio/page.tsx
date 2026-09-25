@@ -13,10 +13,10 @@ import { portfolioPhotos } from "@/lib/portfolioPhotos";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-type Category = "delftBlue" | "delftBlueRealism" | "healed";
+type Category = "delftBlue" | "delftBlueRealism" | "healed" | "painting";
 type Filter = "all" | Category;
 
-const validFilters: Filter[] = ["all", "delftBlue", "delftBlueRealism", "healed"];
+const validFilters: Filter[] = ["all", "delftBlue", "delftBlueRealism", "healed", "painting"];
 
 interface SanityImage {
   _id: string;
@@ -66,6 +66,7 @@ export default function PortfolioPage() {
     { key: "delftBlue",        label: t("portfolio.categories.delftBlue") },
     { key: "delftBlueRealism", label: t("portfolio.categories.delftBlueRealism") },
     { key: "healed",           label: t("portfolio.categories.healed") },
+    { key: "painting",         label: t("portfolio.categories.painting") },
   ];
 
   const useSanity = items.length > 0;

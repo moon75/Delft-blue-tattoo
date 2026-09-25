@@ -22,7 +22,7 @@ export default function TermsPage() {
 
   const lang = locale === "nl" ? "nl" : "en";
 
-  const intro = cms ? cms[`intro_${lang}`] : t("terms.intro");
+  const intro = cms?.[`intro_${lang}`] || t("terms.intro");
 
   const policyItems = cms?.policies
     ? cms.policies.map((p: any) => ({ title: p[`heading_${lang}`], text: p[`text_${lang}`] }))

@@ -52,8 +52,41 @@ import healedFloralForearm2 from "@/src/assets/photos/portfolio/healed/healed-de
 import healedDutchLandscapeArm from "@/src/assets/photos/portfolio/healed/healed-delft-blue-tattoo-dutch-landscape-arm.jpg";
 import healedOrnamentalChest from "@/src/assets/photos/portfolio/healed/healed-delft-blue-tattoo-ornamental-chest.jpg";
 import healedSmallFlowerElbow from "@/src/assets/photos/portfolio/healed/healed-delft-blue-tattoo-small-flower-elbow.jpg";
+import painting09 from "@/src/assets/photos/painting/delft-blue-painting-09.jpg";
+import painting03 from "@/src/assets/photos/painting/blue-white-porcelain-painting-03.jpg";
+import painting21 from "@/src/assets/photos/painting/delft-blue-painting-21.jpg";
+import painting29 from "@/src/assets/photos/painting/delft-blue-painting-29.jpg";
+import painting22 from "@/src/assets/photos/painting/delftware-painting-22.jpg";
+import painting25 from "@/src/assets/photos/painting/delft-blue-painting-25.jpg";
+import painting28 from "@/src/assets/photos/painting/delft-blue-ceramic-art-28.jpg";
+import painting11 from "@/src/assets/photos/painting/blue-white-porcelain-painting-11.jpg";
+import painting30 from "@/src/assets/photos/painting/delftware-painting-30.jpg";
+import painting01 from "@/src/assets/photos/painting/delft-blue-painting-01.jpg";
+import painting02 from "@/src/assets/photos/painting/delftware-painting-02.jpg";
+import painting04 from "@/src/assets/photos/painting/delft-blue-ceramic-art-04.jpg";
+import painting05 from "@/src/assets/photos/painting/delft-blue-painting-05.jpg";
+import painting06 from "@/src/assets/photos/painting/delftware-painting-06.jpg";
+import painting07 from "@/src/assets/photos/painting/blue-white-porcelain-painting-07.jpg";
+import painting08 from "@/src/assets/photos/painting/delft-blue-ceramic-art-08.jpg";
+import painting10 from "@/src/assets/photos/painting/delftware-painting-10.jpg";
+import painting12 from "@/src/assets/photos/painting/delft-blue-ceramic-art-12.jpg";
+import painting13 from "@/src/assets/photos/painting/delft-blue-painting-13.jpg";
+import painting14 from "@/src/assets/photos/painting/delftware-painting-14.jpg";
+import painting15 from "@/src/assets/photos/painting/blue-white-porcelain-painting-15.jpg";
+import painting16 from "@/src/assets/photos/painting/delft-blue-ceramic-art-16.jpg";
+import painting17 from "@/src/assets/photos/painting/delft-blue-painting-17.jpg";
+import painting18 from "@/src/assets/photos/painting/delftware-painting-18.jpg";
+import painting19 from "@/src/assets/photos/painting/blue-white-porcelain-painting-19.jpg";
+import painting20 from "@/src/assets/photos/painting/delft-blue-ceramic-art-20.jpg";
+import painting23 from "@/src/assets/photos/painting/blue-white-porcelain-painting-23.jpg";
+import painting24 from "@/src/assets/photos/painting/delft-blue-ceramic-art-24.jpg";
+import painting26 from "@/src/assets/photos/painting/delftware-painting-26.jpg";
+import painting27 from "@/src/assets/photos/painting/blue-white-porcelain-painting-27.jpg";
+import painting31 from "@/src/assets/photos/painting/blue-white-porcelain-painting-31.jpg";
+import painting32 from "@/src/assets/photos/painting/delft-blue-ceramic-art-32.jpg";
+import painting33 from "@/src/assets/photos/painting/delft-blue-painting-33.jpg";
 
-export type PortfolioCategory = "delftBlue" | "delftBlueRealism" | "healed";
+export type PortfolioCategory = "delftBlue" | "delftBlueRealism" | "healed" | "painting";
 
 export type PortfolioPhoto = {
   id: string;
@@ -116,16 +149,47 @@ export const portfolioPhotos: PortfolioPhoto[] = [
   { id: "tattoo-delft-blue-jewelry-inspired", src: tattooDelftBlueJewelryInspired, alt: "Delft Blue tattoo, jewelry inspired", categories: ["delftBlue"] },
   { id: "healed-ornamental-chest", src: healedOrnamentalChest, alt: "Healed Delft Blue tattoo, ornamental chest", categories: ["healed"] },
   { id: "healed-small-flower-elbow", src: healedSmallFlowerElbow, alt: "Healed Delft Blue tattoo, small flower elbow", categories: ["healed"] },
+  { id: "delft-blue-painting-09", src: painting09, alt: "Lydia hand-painting a Delft Blue plate", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-03", src: painting03, alt: "Hand-painted Delft Blue plate of Girl with a Pearl Earring", categories: ["painting"] },
+  { id: "delft-blue-painting-21", src: painting21, alt: "Delft Blue ginger jar with a painted cat", categories: ["painting"] },
+  { id: "delft-blue-painting-29", src: painting29, alt: "Delft Blue plate with a painted peacock", categories: ["painting"] },
+  { id: "delftware-painting-22", src: painting22, alt: "Girl with a Pearl Earring plate in progress", categories: ["painting"] },
+  { id: "delft-blue-painting-25", src: painting25, alt: "Delft Blue windmill plates being painted", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-28", src: painting28, alt: "Hand-painted Delft Blue tile with a cow", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-11", src: painting11, alt: "Hand-painted Delft Blue floral board", categories: ["painting"] },
+  { id: "delftware-painting-30", src: painting30, alt: "Hand-painted Delft Blue tray", categories: ["painting"] },
+  { id: "delft-blue-painting-01", src: painting01, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delftware-painting-02", src: painting02, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-04", src: painting04, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-painting-05", src: painting05, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delftware-painting-06", src: painting06, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-07", src: painting07, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-08", src: painting08, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delftware-painting-10", src: painting10, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-12", src: painting12, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-painting-13", src: painting13, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delftware-painting-14", src: painting14, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-15", src: painting15, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-16", src: painting16, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-painting-17", src: painting17, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delftware-painting-18", src: painting18, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-19", src: painting19, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-20", src: painting20, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-23", src: painting23, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-24", src: painting24, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delftware-painting-26", src: painting26, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-27", src: painting27, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "blue-white-porcelain-painting-31", src: painting31, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-ceramic-art-32", src: painting32, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
+  { id: "delft-blue-painting-33", src: painting33, alt: "Delft Blue painting by Lydia at De Blauwe Tulp", categories: ["painting"] },
 ];
 
 const byId = (id: string) => portfolioPhotos.find((p) => p.id === id)!;
 
-/** The six pieces featured on the home page. */
+/** One piece per category, shown on the home page. */
 export const featuredPhotos: PortfolioPhoto[] = [
   "tattoo-tulip-vase-upper-arm",
   "realism-cat-portrait",
   "healed-ornamental-calf",
-  "tattoo-bird-flower-tattoo",
-  "realism-dutch-windmill",
-  "healed-floral-forearm",
+  "delft-blue-painting-09",
 ].map(byId);

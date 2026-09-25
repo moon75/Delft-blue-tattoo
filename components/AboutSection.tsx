@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import artistPortrait from "@/src/assets/photos/about/delft-blue-tattoo-artist-delft-02.jpg";
@@ -40,11 +41,14 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
-  const p1 = cms ? cms[`p1_${lang}`] : t("about.p1");
-  const p2 = cms ? cms[`p2_${lang}`] : t("about.p2");
-  const p3 = cms ? cms[`p3_${lang}`] : t("about.p3");
-  const p4 = cms ? cms[`p4_${lang}`] : t("about.p4");
-  const heading = cms ? cms[`heading_${lang}`] : t("about.heading");
+  // Each field falls back to the built-in text, so an empty CMS field never blanks the page.
+  const field = (name: string) => cms?.[`${name}_${lang}`] || t(`about.${name}`);
+  const [p1, p2, p3, p4, heading] = ["p1", "p2", "p3", "p4", "heading"].map(field);
+  const gallery = cms?.paintingGallery?.length
+    ? cms.paintingGallery
+        .filter((item: any) => item?.asset)
+        .map((item: any) => ({ img: urlFor(item).width(700).auto("format").url(), alt: item.alt || t("painting.heading") }))
+    : paintingGallery;
   const img1Url = cms?.image1 ? urlFor(cms.image1).width(600).auto("format").url() : null;
   const img2Url = cms?.image2 ? urlFor(cms.image2).width(600).auto("format").url() : null;
 
@@ -134,10 +138,16 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
               <p>{t("painting.p1")}</p>
               <p>{t("painting.p2")}</p>
               <p>{t("painting.p3")}</p>
+              <Link
+                href="/portfolio?cat=painting"
+                className="inline-block text-[11px] tracking-[0.28em] uppercase text-sage border-b border-sage/40 pb-px hover:border-sage transition-colors"
+              >
+                {t("painting.viewAll")} →
+              </Link>
             </div>
 
             <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
-              {paintingGallery.map(({ img, alt }, i) => (
+              {gallery.map(({ img, alt }: { img: string | StaticImageData; alt: string }, i: number) => (
                 <motion.div
                   key={i}
                   className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-soft"

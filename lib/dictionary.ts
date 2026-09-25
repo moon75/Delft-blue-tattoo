@@ -5,6 +5,7 @@ export const locales: Locale[] = ["en", "nl"];
 export const dictionary = {
   en: {
     tagline: "Authentic hand made delft blue tattoos",
+    heroTagline: "Four centuries of Delft Blue, painted on skin",
     nav: {
       home: "Home",
       about: "About",
@@ -45,6 +46,7 @@ export const dictionary = {
       p1: "I feel very privileged that I had the opportunity to do an apprenticeship at a Delft Blue factory. Working at De Blauwe Tulp was a wonderful experience for me, as I was surrounded by hundreds of beautiful Delft Blue works to be inspired by. I also had the freedom not only to paint, but to design whatever inspired me that day. I was able to create a wide variety of Delft Blue work and receive support and feedback from the lovely artists there. I took the knowledge I learned about creating Delft Blue designs and applied those traditional rules to my contemporary medium of tattooing.",
       p2: "My goal in doing this was to learn Delft Blue design and understand how it works, not to become a full time Delft Blue painter. This means I am unfortunately not available for commissions for Delft Blue porcelain work. Those can be requested from the wonderful artists at De Blauwe Tulp (I am, however, available for custom Delft Blue tattoo design requests).",
       p3: "Below you can find a selection of works and photos of me painting at De Blauwe Tulp.",
+      viewAll: "View all painting photos",
     },
     flash: {
       heading: "Delft Blue flash",
@@ -81,6 +83,7 @@ export const dictionary = {
         delftBlue: "Delft Blue tattoos",
         delftBlueRealism: "Delft Blue realism",
         healed: "Healed tattoos",
+        painting: "Painting Delft Blue",
       },
     },
     faq: {
@@ -187,6 +190,7 @@ export const dictionary = {
   },
   nl: {
     tagline: "Authentieke handgemaakte Delfts Blauwe tattoos",
+    heroTagline: "Vier eeuwen Delfts Blauw, geschilderd op de huid",
     nav: {
       home: "Home",
       about: "Over",
@@ -227,6 +231,7 @@ export const dictionary = {
       p1: "Ik voel me erg bevoorrecht dat ik de kans heb gekregen om stage te lopen bij een Delfts Blauwe fabriek. Werken bij De Blauwe Tulp was een geweldige ervaring, omdat ik omringd was door honderden prachtige Delfts Blauwe werken waar ik inspiratie uit kon halen. Ik kreeg ook de vrijheid om niet alleen te schilderen, maar ook te ontwerpen wat mij die dag inspireerde. Ik kon allerlei verschillende Delfts Blauwe werken maken en kreeg daarbij ondersteuning en feedback van de lieve kunstenaars daar. De kennis die ik daar opdeed over het maken van Delfts Blauwe ontwerpen heb ik meegenomen en toegepast op mijn hedendaagse medium: tatoeëren.",
       p2: "Mijn doel hiermee was om Delfts Blauw design te leren en te begrijpen hoe het werkt, niet om fulltime Delfts Blauw schilder te worden. Dat betekent dat ik helaas geen opdrachten aanneem voor Delfts Blauw porselein. Daarvoor kun je terecht bij de geweldige kunstenaars van De Blauwe Tulp (ik ben natuurlijk wel beschikbaar voor custom Delfts Blauwe tattoo-ontwerpen).",
       p3: "Hieronder vind je een selectie van werken en foto’s van mij tijdens het schilderen bij De Blauwe Tulp.",
+      viewAll: "Bekijk alle schilderfoto’s",
     },
     flash: {
       heading: "Delfts Blauwe flash",
@@ -263,6 +268,7 @@ export const dictionary = {
         delftBlue: "Delfts Blauwe tattoos",
         delftBlueRealism: "Delfts Blauw realisme",
         healed: "Geheelde tattoos",
+        painting: "Delfts Blauw schilderen",
       },
     },
     faq: {

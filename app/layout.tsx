@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Catamaran, Cormorant } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import { LocaleProvider } from "@/lib/i18n";
 
 const catamaran = Catamaran({
   subsets: ["latin"],
@@ -21,6 +17,8 @@ const cormorant = Cormorant({
 });
 
 export const metadata: Metadata = {
+  // Absolute base for the share-preview image (app/opengraph-image.jpg).
+  metadataBase: new URL("https://delft-blue.vercel.app"),
   title: "Delft Blue Tattoo",
   description: "Tattoo studio in Delft",
 };
@@ -30,14 +28,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${catamaran.variable} ${cormorant.variable}`}>
-      <body className="min-h-screen flex flex-col font-sans bg-bone text-ink">
-        <LocaleProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
-        </LocaleProvider>
-      </body>
+      <body className="min-h-screen flex flex-col font-sans bg-bone text-ink">{children}</body>
     </html>
   );
 }

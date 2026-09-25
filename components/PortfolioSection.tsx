@@ -10,7 +10,7 @@ import { urlFor } from "@/lib/sanityImage";
 
 import { featuredPhotos } from "@/lib/portfolioPhotos";
 
-type CategoryKey = "delftBlue" | "delftBlueRealism" | "healed";
+type CategoryKey = "delftBlue" | "delftBlueRealism" | "healed" | "painting";
 
 const staticItems: { img: StaticImageData; alt: string; cat: CategoryKey }[] = featuredPhotos.map((p) => ({
   img: p.src,
@@ -22,7 +22,18 @@ interface SanityItem {
   _id: string;
   alt: string;
   categories: string[];
+  featured?: boolean;
   image: any;
+}
+
+const categoryOrder: CategoryKey[] = ["delftBlue", "delftBlueRealism", "healed", "painting"];
+
+// One tile per category: its first "Show on home page" photo, else its first photo.
+function pickPerCategory(items: SanityItem[]): SanityItem[] {
+  const ranked = [...items.filter((i) => i.featured), ...items.filter((i) => !i.featured)];
+  return categoryOrder
+    .map((cat) => ranked.find((i) => i.categories?.[0] === cat))
+    .filter((i): i is SanityItem => i != null);
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -34,9 +45,9 @@ export default function PortfolioSection() {
   useEffect(() => {
     sanityClient
       .fetch<SanityItem[]>(
-        `*[_type == "portfolioImage" && featured == true] | order(order asc) { _id, alt, categories, image }`
+        `*[_type == "portfolioImage" && defined(image)] | order(order asc) { _id, alt, categories, featured, image }`
       )
-      .then((data) => setSanityItems(data.filter((item) => item.image != null)))
+      .then((data) => setSanityItems(pickPerCategory(data)))
       .catch(() => {});
   }, []);
 
@@ -57,7 +68,7 @@ export default function PortfolioSection() {
         </motion.h2>
 
         <motion.div
-          className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
