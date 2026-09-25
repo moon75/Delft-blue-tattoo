@@ -17,10 +17,10 @@ import poppy4 from "@/src/assets/images/stock-6.jpg";
 import poppy5 from "@/src/assets/images/stock-7.jpg";
 import poppy6 from "@/src/assets/images/stock-8.jpg";
 
-import placement1 from "@/src/assets/images/stock-9.jpg";
-import placement2 from "@/src/assets/images/stock-1.jpg";
-import placement3 from "@/src/assets/images/stock-2.jpg";
-import placement4 from "@/src/assets/images/stock-3.jpg";
+import placement1 from "@/src/assets/images/Takingtattoophoto1.png";
+import placement2 from "@/src/assets/images/Takingtattoophoto2.png";
+import placement3 from "@/src/assets/images/takingtattoophoto3.png";
+import placement4 from "@/src/assets/images/takingtattoophoto4.png";
 
 const goodRefs = [poppy1, poppy2, poppy3];
 const moreRefs = [poppy4, poppy5, poppy6];

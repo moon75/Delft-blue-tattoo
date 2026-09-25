@@ -15,6 +15,8 @@ type NavKey = "home" | "about" | "portfolio" | "flash" | "aftercare" | "informat
 type NavItem = {
   href: string;
   key: NavKey;
+  /** Menu-only parent: opens its submenu but has no page of its own. */
+  groupOnly?: boolean;
   children?: { href: string; labelKey: string }[];
 };
 
@@ -35,6 +37,7 @@ const navItems: NavItem[] = [
   {
     href: "/information",
     key: "information",
+    groupOnly: true,
     children: [
       { href: "/information/book", labelKey: "howToBook" },
       { href: "/information/faq", labelKey: "faq" },
@@ -116,15 +119,22 @@ export default function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, ease, delay: 0.25 + i * 0.07 }}
                     >
-                      <Link
-                        href={item.href}
-                        className={`flex items-center gap-1 h-6 whitespace-nowrap text-[11px] tracking-[0.1em] xl:tracking-[0.16em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`}
-                      >
-                        {t(`nav.${item.key}`)}
-                        <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5 mt-px transition-transform duration-200 group-hover:rotate-180" aria-hidden>
-                          <polyline points="1 1 5 5 9 1" />
-                        </svg>
-                      </Link>
+                      {(() => {
+                        const className = `flex items-center gap-1 h-6 whitespace-nowrap text-[11px] tracking-[0.1em] xl:tracking-[0.16em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`;
+                        const content = (
+                          <>
+                            {t(`nav.${item.key}`)}
+                            <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5 mt-px transition-transform duration-200 group-hover:rotate-180" aria-hidden>
+                              <polyline points="1 1 5 5 9 1" />
+                            </svg>
+                          </>
+                        );
+                        return item.groupOnly ? (
+                          <button type="button" aria-haspopup="true" className={`${className} cursor-default`}>{content}</button>
+                        ) : (
+                          <Link href={item.href} className={className}>{content}</Link>
+                        );
+                      })()}
                       <div className="absolute top-full left-0 pt-3 opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto transition-opacity duration-200 z-50">
                         <motion.div
                           initial={{ opacity: 0, y: 6 }}
@@ -232,7 +242,7 @@ export default function Header() {
                 transition={{ duration: 0.25, ease }}
                 className="overflow-hidden flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1"
               >
-                {[{ href: openSubItem.href, label: t(`nav.${openSubItem.key}`) }, ...openSubItem.children.map((c) => ({ href: c.href, label: t(`nav.${c.labelKey}`) }))].map((child) => (
+                {[...(openSubItem.groupOnly ? [] : [{ href: openSubItem.href, label: t(`nav.${openSubItem.key}`) }]), ...openSubItem.children.map((c) => ({ href: c.href, label: t(`nav.${c.labelKey}`) }))].map((child) => (
                   <li key={child.href} className="pt-2.5">
                     <Link
                       href={child.href}
@@ -294,9 +304,13 @@ export default function Header() {
                     >
                       {item.children ? (
                         <>
-                          <Link href={item.href} className="font-cormorant text-3xl text-sage hover:text-sage-dark transition-colors">
-                            {t(`nav.${item.key}`)}
-                          </Link>
+                          {item.groupOnly ? (
+                            <span className="font-cormorant text-3xl text-sage">{t(`nav.${item.key}`)}</span>
+                          ) : (
+                            <Link href={item.href} className="font-cormorant text-3xl text-sage hover:text-sage-dark transition-colors">
+                              {t(`nav.${item.key}`)}
+                            </Link>
+                          )}
                           <ul className="mt-2 ml-4 flex flex-col gap-2">
                             {item.children.map((child) => (
                               <li key={child.href}>
