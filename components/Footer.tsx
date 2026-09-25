@@ -65,7 +65,7 @@ export default function Footer() {
                   </motion.a>
                   <a href={`tel:${settings.phone}`} className="text-ink/90 text-sm">{settings.phone}</a>
                 </div>
-                <p className="mt-4 text-sm text-ink/90 italic">— Artist name</p>
+                <p className="mt-4 text-sm text-ink/90 italic">— Lydia Szubert</p>
               </div>
             </motion.div>
           </div>
