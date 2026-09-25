@@ -56,7 +56,10 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  const [subOpen, setSubOpen] = useState<NavKey | null>(null);
+  const openSubItem = navItems.find((item) => item.key === subOpen);
+
+  useEffect(() => { setOpen(false); setSubOpen(null); }, [pathname]);
 
   return (
     <>
@@ -170,11 +173,11 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t("cta.whatsappLong")}
-              className="hidden sm:inline-grid place-items-center h-9 w-9 rounded-full bg-sage text-bone hover:bg-sage-dark transition-colors"
+              className="inline-grid place-items-center h-9 w-9 rounded-full bg-sage text-bone hover:bg-sage-dark transition-colors"
             >
               <WhatsAppIcon className="h-4 w-4" />
             </a>
-            <LocaleToggle className="hidden sm:inline-flex" />
+            <LocaleToggle />
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -194,18 +197,54 @@ export default function Header() {
           <ul className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2">
             {navItems.map((item) => {
               const active = item.href === "/about" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
+              const itemClass = `flex items-center gap-1 whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.12em] uppercase py-1 hover:text-sage transition-colors ${active || subOpen === item.key ? "text-sage" : "text-menu"}`;
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`block whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.12em] uppercase py-1 hover:text-sage transition-colors ${active ? "text-sage" : "text-menu"}`}
-                  >
-                    {t(`nav.${item.key}`)}
-                  </Link>
+                  {item.children ? (
+                    <button
+                      type="button"
+                      onClick={() => setSubOpen(subOpen === item.key ? null : item.key)}
+                      aria-expanded={subOpen === item.key}
+                      className={itemClass}
+                    >
+                      {t(`nav.${item.key}`)}
+                      <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={`w-2 h-2 transition-transform duration-200 ${subOpen === item.key ? "rotate-180" : ""}`} aria-hidden>
+                        <polyline points="1 1 5 5 9 1" />
+                      </svg>
+                    </button>
+                  ) : (
+                    <Link href={item.href} className={itemClass}>
+                      {t(`nav.${item.key}`)}
+                    </Link>
+                  )}
                 </li>
               );
             })}
           </ul>
+
+          <AnimatePresence initial={false}>
+            {openSubItem?.children && (
+              <motion.ul
+                key={openSubItem.key}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.25, ease }}
+                className="overflow-hidden flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1"
+              >
+                {[{ href: openSubItem.href, label: t(`nav.${openSubItem.key}`) }, ...openSubItem.children.map((c) => ({ href: c.href, label: t(`nav.${c.labelKey}`) }))].map((child) => (
+                  <li key={child.href} className="pt-2.5">
+                    <Link
+                      href={child.href}
+                      className="block whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.12em] uppercase py-1 text-menu/70 hover:text-sage transition-colors"
+                    >
+                      {child.label}
+                    </Link>
+                  </li>
+                ))}
+              </motion.ul>
+            )}
+          </AnimatePresence>
         </nav>
 
         <motion.div

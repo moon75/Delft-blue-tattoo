@@ -93,8 +93,7 @@ export default function PortfolioSection() {
                       )}
                     </motion.div>
                     <p
-                      className="mt-3 text-center text-sage leading-tight"
-                      style={{ fontFamily: "var(--font-androgy), serif", fontSize: "clamp(0.85rem, 1.5vw, 1.1rem)" }}
+                      className="mt-3 text-center text-sage leading-tight text-[15px]"
                     >
                       {item.categories?.[0] ? t(`portfolio.categories.${item.categories[0]}`) : ""}
                     </p>
@@ -122,8 +121,7 @@ export default function PortfolioSection() {
                       />
                     </motion.div>
                     <p
-                      className="mt-3 text-center text-sage leading-tight"
-                      style={{ fontFamily: "var(--font-androgy), serif", fontSize: "clamp(0.85rem, 1.5vw, 1.1rem)" }}
+                      className="mt-3 text-center text-sage leading-tight text-[15px]"
                     >
                       {t(`portfolio.categories.${item.cat}`)}
                     </p>

@@ -32,7 +32,7 @@ export default function BookPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "bookPage"][0]{ steps }`).then(setCms);
+    sanityClient.fetch(`*[_type == "bookPage"][0]{ steps }`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
@@ -144,7 +144,7 @@ export default function BookPage() {
 
             {/* Good reference photos */}
             <FadeIn delay={0.15} className="lg:col-span-7">
-              <p className="text-[11px] tracking-[0.25em] uppercase text-sage/70 mb-3 flex items-center gap-2">
+              <p className="text-[15px] text-sage/70 mb-3 flex items-center gap-2">
                 <span className="text-sage font-bold text-base">✓</span> Good references — consistent style
               </p>
               <div className="grid grid-cols-3 gap-3">
@@ -165,7 +165,7 @@ export default function BookPage() {
 
           {/* Bad reference examples — too broad */}
           <FadeIn className="max-w-xl ml-auto">
-            <p className="text-[11px] tracking-[0.25em] uppercase text-ink/90 mb-3 flex items-center gap-2">
+            <p className="text-[15px] text-ink/90 mb-3 flex items-center gap-2">
               <span className="text-red-400 font-bold text-base">✕</span> Too broad — mixed styles
             </p>
             <div className="grid grid-cols-3 gap-3">
@@ -230,7 +230,7 @@ export default function BookPage() {
               <div className="grid grid-cols-2 gap-6">
                 {/* Wrong column */}
                 <div>
-                  <p className="text-[11px] tracking-[0.25em] uppercase text-ink/90 mb-3 flex items-center gap-2">
+                  <p className="text-[15px] text-ink/90 mb-3 flex items-center gap-2">
                     <span className="text-red-400 font-bold text-base">✕</span> Avoid
                   </p>
                   <div className="flex flex-col gap-3">
@@ -251,7 +251,7 @@ export default function BookPage() {
 
                 {/* Right column */}
                 <div>
-                  <p className="text-[11px] tracking-[0.25em] uppercase text-ink/90 mb-3 flex items-center gap-2">
+                  <p className="text-[15px] text-ink/90 mb-3 flex items-center gap-2">
                     <span className="text-sage font-bold text-base">✓</span> Ideal
                   </p>
                   <div className="flex flex-col gap-3">

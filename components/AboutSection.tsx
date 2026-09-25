@@ -23,7 +23,7 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "aboutSection"][0]`).then(setCms);
+    sanityClient.fetch(`*[_type == "aboutSection"][0]`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";

@@ -17,7 +17,7 @@ export default function FaqPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "faqPage"][0]{ faqs }`).then(setCms);
+    sanityClient.fetch(`*[_type == "faqPage"][0]{ faqs }`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";

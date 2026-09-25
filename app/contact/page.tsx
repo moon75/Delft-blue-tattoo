@@ -84,7 +84,7 @@ export default function ContactPage() {
                 />
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[11px] tracking-[0.22em] uppercase text-ink/90 select-none">
+                  <label className="text-[15px] text-ink/90 select-none">
                     Message
                   </label>
                   <textarea
@@ -129,7 +129,7 @@ export default function ContactPage() {
 
               {/* WhatsApp CTA */}
               <div className="bg-sage/8 rounded-xl p-6 flex flex-col gap-3 border border-sage/15">
-                <p className="text-[11px] tracking-[0.25em] uppercase text-sage/70">Fastest response</p>
+                <p className="text-[15px] text-sage/70">Fastest response</p>
                 <a
                   href={settings.whatsappUrl}
                   target="_blank"
@@ -168,7 +168,7 @@ export default function ContactPage() {
               </InfoBlock>
 
               {/* Hours */}
-              <InfoBlock label="Working Hours">
+              <InfoBlock label="Working hours">
                 <div className="text-ink/90 text-[15px] leading-relaxed">
                   <p>Wed – Thursday &nbsp;·&nbsp; 10:00–17:00</p>
                   <p>Saturday &nbsp;·&nbsp; 10:00–17:00</p>
@@ -224,7 +224,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="text-[11px] tracking-[0.22em] uppercase text-ink/90 select-none">
+      <label htmlFor={name} className="text-[15px] text-ink/90 select-none">
         {label}
       </label>
       <input
@@ -244,7 +244,7 @@ function Field({
 function InfoBlock({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[11px] tracking-[0.22em] uppercase text-ink/40">{label}</p>
+      <p className="text-[15px] text-ink/40">{label}</p>
       {children}
     </div>
   );

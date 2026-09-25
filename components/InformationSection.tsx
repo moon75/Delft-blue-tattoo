@@ -41,8 +41,7 @@ export default function InformationSection() {
             >
               <Link
                 href={link.href}
-                className="flex items-center justify-between gap-4 py-4 px-2 text-sage hover:text-sage-dark transition-colors group"
-                style={{ fontFamily: "var(--font-androgy), serif", fontSize: "clamp(1.15rem, 2.5vw, 1.6rem)" }}
+                className="flex items-center justify-between gap-4 py-4 px-2 text-lg text-sage hover:text-sage-dark transition-colors group"
               >
                 {link.label}
                 <span className="text-sage/40 group-hover:text-sage group-hover:translate-x-1 transition-all text-lg leading-none">›</span>

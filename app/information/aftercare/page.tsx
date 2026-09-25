@@ -69,7 +69,7 @@ export default function AftercarePage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "aftercarePage"][0]`).then(setCms);
+    sanityClient.fetch(`*[_type == "aftercarePage"][0]`).then(setCms).catch(() => {});
   }, []);
 
   const prepareSteps      = cms?.prepareSteps      ?? defaultPrepareSteps;
@@ -118,7 +118,7 @@ export default function AftercarePage() {
               className="text-sage leading-[1.05]"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2.4rem, 5vw, 4rem)" }}
             >
-              How to Prepare
+              How to prepare
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
             <p className="mt-4 text-ink/90 text-[13px] italic">Last updated 2025</p>
@@ -170,7 +170,7 @@ export default function AftercarePage() {
               className="text-sage leading-none"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2.4rem, 5vw, 4rem)" }}
             >
-              After Care
+              Aftercare
             </h2>
             <div className="mt-4 mx-auto h-px w-20 bg-sage/30" />
             <p className="mt-5 text-ink/90 text-[15px] max-w-xl mx-auto leading-relaxed">
@@ -225,7 +225,7 @@ export default function AftercarePage() {
                 className="text-sage leading-[1.05] mb-6"
                 style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4vw, 3rem)" }}
               >
-                Important Information
+                Important information
               </h2>
               <div className="overflow-hidden rounded-xl shadow-soft">
                 <Image
@@ -279,7 +279,7 @@ export default function AftercarePage() {
               className="text-sage leading-[1.05]"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              Client Declaration
+              Client declaration
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
           </FadeIn>
@@ -305,7 +305,7 @@ export default function AftercarePage() {
               className="text-sage leading-none"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              Day Session Schedule
+              Day session schedule
             </h2>
             <div className="mt-4 mx-auto h-px w-20 bg-sage/30" />
             <p className="mt-4 text-ink/90 text-[14px]">Full day sessions typically run from 10:00 to 16:30.</p>
@@ -340,7 +340,7 @@ export default function AftercarePage() {
               className="text-sage leading-none"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              How to Get There
+              How to get there
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
           </FadeIn>
@@ -373,7 +373,7 @@ export default function AftercarePage() {
 
             <FadeIn delay={0.15}>
               <div className="bg-sage/8 border border-sage/15 rounded-xl p-6 md:p-8">
-                <p className="text-ink/90 text-[11px] tracking-[0.22em] uppercase mb-3">Coming by car</p>
+                <p className="text-ink/90 text-[15px] mb-3">Coming by car</p>
                 <p className="text-ink/90 text-[15px] leading-relaxed mb-5">
                   The nearest parking is <strong className="text-ink/90 font-normal">Marktgarage Delft</strong> — full day rate approximately <strong className="text-ink/90 font-normal">€18</strong>. You can also park for free near IKEA Delft and walk into the city centre.
                 </p>

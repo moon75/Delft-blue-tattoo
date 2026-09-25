@@ -96,7 +96,7 @@ export default function SpecializationsSection() {
                       />
                     )}
                   </motion.div>
-                  <p className="mt-3 text-center text-sage leading-tight" style={{ fontFamily: "var(--font-androgy), serif", fontSize: "clamp(0.9rem, 1.5vw, 1.15rem)" }}>
+                  <p className="mt-3 text-center text-sage leading-tight text-[15px]">
                     {t(`specializations.${item.key}`)}
                   </p>
                 </Link>

@@ -39,7 +39,7 @@ export function useSiteSettings(): SiteSettings {
         addressLine3: a3,
         mapsQuery: `${a1}, ${a3} ${a2}, Netherlands`,
       });
-    });
+    }).catch(() => {});
   }, []);
 
   return settings;

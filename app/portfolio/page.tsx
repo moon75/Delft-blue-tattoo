@@ -115,7 +115,7 @@ export default function PortfolioPage() {
       <section className="bg-bone sticky top-0 z-20 border-b border-sage/10 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
-            className="flex items-center gap-1 overflow-x-auto scrollbar-none py-3"
+            className="flex flex-wrap items-center justify-center md:justify-start gap-1 py-3"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
@@ -124,7 +124,7 @@ export default function PortfolioPage() {
               <button
                 key={key}
                 onClick={() => setActive(key)}
-                className="relative shrink-0 px-4 py-1.5 text-[11px] tracking-[0.18em] uppercase transition-colors rounded-full"
+                className="relative shrink-0 px-3 md:px-4 py-1.5 text-[11px] tracking-[0.12em] md:tracking-[0.18em] uppercase transition-colors rounded-full"
                 style={{
                   color: active === key ? "var(--color-sage)" : "rgba(47,38,155,0.45)",
                   background: active === key ? "rgba(94,115,198,0.08)" : "transparent",

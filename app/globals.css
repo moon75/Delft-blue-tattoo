@@ -87,5 +87,5 @@ body {
 }
 
 /* Heading colours by pane background */
-.bg-white h1, .bg-white h2 { color: #280f62; }
-.bg-bone h1, .bg-bone h2, .bg-moss h1, .bg-moss h2 { color: #2f269b; }
+.bg-white h1:not(.text-white), .bg-white h2:not(.text-white) { color: #280f62; }
+.bg-bone h1:not(.text-white), .bg-bone h2:not(.text-white), .bg-moss h1:not(.text-white), .bg-moss h2:not(.text-white) { color: #2f269b; }

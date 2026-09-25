@@ -24,7 +24,7 @@ export default function HomePage() {
       <section className="bg-white border-t border-sage/10">
         <div className="max-w-3xl mx-auto px-6 py-12 md:py-16 text-center">
           <motion.p
-            className="text-ink/90 text-[11px] tracking-[0.25em] uppercase mb-4"
+            className="text-ink/90 text-[15px] mb-4"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -40,7 +40,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
           >
-            Terms & Conditions
+            Terms & conditions
           </motion.h2>
           <motion.p
             className="text-ink/90 text-[15px] leading-relaxed max-w-lg mx-auto mb-7"

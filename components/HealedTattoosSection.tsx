@@ -22,7 +22,9 @@ type Slide = { src: string; alt: string };
 
 export default function HealedTattoosSection() {
   const { t } = useLocale();
-  const [baseSlides, setBaseSlides] = useState<Slide[]>([]);
+  const [baseSlides, setBaseSlides] = useState<Slide[]>(() =>
+    staticSlides.map((img, i) => ({ src: img.src, alt: `Healed tattoo ${i + 1}` }))
+  );
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,13 +36,9 @@ export default function HealedTattoosSection() {
             src: urlFor(item.image).width(700).auto("format").url(),
             alt: item.alt,
           })));
-        } else {
-          setBaseSlides(staticSlides.map((img, i) => ({
-            src: img.src,
-            alt: `Healed tattoo ${i + 1}`,
-          })));
         }
-      });
+      })
+      .catch(() => {});
   }, []);
 
   const slides: Slide[] = [...baseSlides, ...baseSlides];

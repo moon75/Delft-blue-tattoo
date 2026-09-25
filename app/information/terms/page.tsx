@@ -17,7 +17,7 @@ export default function TermsPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "termsPage"][0]`).then(setCms);
+    sanityClient.fetch(`*[_type == "termsPage"][0]`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
