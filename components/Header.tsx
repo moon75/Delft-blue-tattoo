@@ -29,6 +29,7 @@ const navItems: NavItem[] = [
       { href: "/portfolio?cat=healed", labelKey: "healedTattoos" },
     ],
   },
+  { href: "/about", key: "about" },
   { href: "/flash", key: "flash" },
   { href: "/information/aftercare", key: "aftercare" },
   {
@@ -40,7 +41,6 @@ const navItems: NavItem[] = [
       { href: "/information/terms", labelKey: "terms" },
     ],
   },
-  { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
 ];
 
@@ -81,7 +81,7 @@ export default function Header() {
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease }}
-            className="flex flex-1 items-center gap-4 xl:gap-8 min-w-0"
+            className="flex flex-1 items-center gap-4 lg:gap-6 xl:gap-8 min-w-0"
           >
             <Link
               href="/"
@@ -100,7 +100,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden xl:flex flex-1 items-center justify-evenly">
+            <nav className="hidden lg:flex flex-1 items-center justify-evenly gap-3">
               {navItems.map((item, i) => {
                 const active = item.href === "/about" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
 
@@ -115,7 +115,7 @@ export default function Header() {
                     >
                       <Link
                         href={item.href}
-                        className={`flex items-center gap-1 h-6 whitespace-nowrap text-[11px] tracking-[0.16em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`}
+                        className={`flex items-center gap-1 h-6 whitespace-nowrap text-[11px] tracking-[0.1em] xl:tracking-[0.16em] uppercase text-menu group-hover:text-sage ${active ? "text-sage" : ""}`}
                       >
                         {t(`nav.${item.key}`)}
                         <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-2.5 h-2.5 mt-px transition-transform duration-200 group-hover:rotate-180" aria-hidden>
@@ -148,7 +148,7 @@ export default function Header() {
                   >
                     <Link
                       href={item.href}
-                      className={`link-underline flex items-center h-6 whitespace-nowrap text-[11px] tracking-[0.16em] uppercase text-menu hover:text-sage ${active ? "is-active text-sage" : ""}`}
+                      className={`link-underline flex items-center h-6 whitespace-nowrap text-[11px] tracking-[0.1em] xl:tracking-[0.16em] uppercase text-menu hover:text-sage ${active ? "is-active text-sage" : ""}`}
                     >
                       {t(`nav.${item.key}`)}
                     </Link>
@@ -188,6 +188,25 @@ export default function Header() {
             </button>
           </motion.div>
         </div>
+
+        {/* Mobile / tablet nav — always visible, wraps onto a second line */}
+        <nav className="lg:hidden border-t border-sage/10 px-4 sm:px-6 py-2.5">
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2">
+            {navItems.map((item) => {
+              const active = item.href === "/about" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`block whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.12em] uppercase py-1 hover:text-sage transition-colors ${active ? "text-sage" : "text-menu"}`}
+                  >
+                    {t(`nav.${item.key}`)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
         <motion.div
           className="h-px bg-sage/15 origin-left"
