@@ -10,12 +10,12 @@ import { sanityClient } from "@/lib/sanity";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-import poppy1 from "@/src/assets/images/stock-3.jpg";
-import poppy2 from "@/src/assets/images/stock-4.jpg";
-import poppy3 from "@/src/assets/images/stock-5.jpg";
-import poppy4 from "@/src/assets/images/stock-6.jpg";
-import poppy5 from "@/src/assets/images/stock-7.jpg";
-import poppy6 from "@/src/assets/images/stock-8.jpg";
+import poppy1 from "@/src/assets/photos/book/good/good-delft-blue-tattoo-reference-01.jpg";
+import poppy2 from "@/src/assets/photos/book/good/good-delft-blue-tattoo-reference-02.jpg";
+import poppy3 from "@/src/assets/photos/book/good/good-delft-blue-tattoo-reference-03.jpg";
+import poppy4 from "@/src/assets/photos/book/broad/delft-blue-tattoo-reference-too-broad-01.jpg";
+import poppy5 from "@/src/assets/photos/book/broad/delft-blue-tattoo-reference-too-broad-02.jpg";
+import poppy6 from "@/src/assets/photos/book/broad/delft-blue-tattoo-reference-too-broad-03.jpg";
 
 import placement1 from "@/src/assets/images/Takingtattoophoto1.png";
 import placement2 from "@/src/assets/images/Takingtattoophoto2.png";

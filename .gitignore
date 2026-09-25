@@ -20,3 +20,6 @@ yarn-error.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+
+# Original full-size photos; web-sized copies live in src/assets/photos
+/public/DelftbluewebsitePhotos/

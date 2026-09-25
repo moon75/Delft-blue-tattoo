@@ -7,7 +7,7 @@ import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import { sanityClient } from "@/lib/sanity";
 
-import heroImg     from "@/src/assets/images/hero.jpg";
+import heroImg     from "@/src/assets/photos/aftercare/delft-blue-tattoo-aftercare-01.jpg";
 import waterImg    from "@/src/assets/images/Water.png";
 import unicuraImg  from "@/src/assets/images/Aftercare-unicura.png";
 import aftercareImg from "@/src/assets/images/tattooaftercare.JPG";
@@ -84,10 +84,10 @@ export default function AftercarePage() {
       <section className="relative h-[340px] md:h-[420px] overflow-hidden">
         <Image
           src={heroImg}
-          alt="Tattoo artist at work"
+          alt="Lydia tattooing a client in the studio"
           fill
           priority
-          className="object-cover object-center"
+          className="object-cover object-[center_68%]"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-ink/45" />

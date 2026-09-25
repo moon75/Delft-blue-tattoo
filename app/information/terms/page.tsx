@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import botanicalImg from "@/src/assets/images/stock-9.jpg";
-import cherryImg from "@/src/assets/images/stock-1.jpg";
-import birdImg from "@/src/assets/images/stock-2.jpg";
+import botanicalImg from "@/src/assets/photos/terms/delft-blue-tattoo-terms-conditions-01.jpg";
+import cherryImg from "@/src/assets/photos/terms/delft-blue-tattoo-terms-conditions-02.jpg";
+import birdImg from "@/src/assets/photos/terms/delft-blue-tattoo-terms-conditions-03.jpg";
 import { useLocale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
@@ -84,7 +84,7 @@ export default function TermsPage() {
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[300px]">
                 <Image
                   src={botanicalImg}
-                  alt="Placeholder image"
+                  alt="Lydia tattooing in the studio"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 280px, 90vw"
                 />
@@ -179,7 +179,7 @@ export default function TermsPage() {
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[320px] w-full">
                 <Image
                   src={cherryImg}
-                  alt="Placeholder image"
+                  alt="Lydia hand-painting Delft Blue pottery"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 320px, 90vw"
                 />
@@ -214,7 +214,7 @@ export default function TermsPage() {
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[300px]">
                 <Image
                   src={birdImg}
-                  alt="Placeholder image"
+                  alt="Hand-painted Delft Blue tile"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 280px, 90vw"
                 />

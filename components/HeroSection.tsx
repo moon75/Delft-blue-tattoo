@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
-import heroImage from "@/src/assets/images/hero.jpg";
+import heroImage from "@/src/assets/photos/home/delft-blue-tattoo-delft-homepage-01.jpg";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -46,13 +46,13 @@ export default function HeroSection() {
           {heroUrl ? (
             <img
               src={heroUrl}
-              alt="Placeholder image"
+              alt="Delft Blue floral tattoo on a forearm beside a canal in Delft"
               className="w-full h-full object-cover"
             />
           ) : (
             <Image
               src={heroImage}
-              alt="Placeholder image"
+              alt="Delft Blue floral tattoo on a forearm beside a canal in Delft"
               priority
               fill
               className="object-cover"

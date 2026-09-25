@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import tattoocolours from "@/src/assets/images/stock-8.jpg";
+import tattoocolours from "@/src/assets/photos/faq/delft-blue-tattoo-faq-01.jpg";
 import { useLocale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
@@ -54,7 +54,7 @@ export default function FaqPage() {
       <section className="relative h-[320px] md:h-[400px] overflow-hidden">
         <Image
           src={tattoocolours}
-          alt="Tattoo ink colours"
+          alt="Canal and bridge in Delft"
           fill
           priority
           className="object-cover object-center"

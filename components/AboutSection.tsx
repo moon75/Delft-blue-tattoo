@@ -3,20 +3,33 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import limeTattoo from "@/src/assets/images/stock-3.jpg";
-import dogsTattoo from "@/src/assets/images/stock-4.jpg";
-import paintingImg1 from "@/src/assets/images/stock-1.jpg";
-import paintingImg2 from "@/src/assets/images/stock-2.jpg";
-import paintingImg3 from "@/src/assets/images/stock-3.jpg";
-import paintingImg4 from "@/src/assets/images/stock-4.jpg";
-import paintingImg5 from "@/src/assets/images/stock-5.jpg";
-import paintingImg6 from "@/src/assets/images/stock-6.jpg";
+import artistPortrait from "@/src/assets/photos/about/delft-blue-tattoo-artist-delft-02.jpg";
+import artistAtWork from "@/src/assets/photos/about/delft-blue-tattoo-artist-delft-01.jpg";
+import painting1 from "@/src/assets/photos/painting/delft-blue-painting-09.jpg";
+import painting2 from "@/src/assets/photos/painting/blue-white-porcelain-painting-03.jpg";
+import painting3 from "@/src/assets/photos/painting/delft-blue-painting-21.jpg";
+import painting4 from "@/src/assets/photos/painting/delft-blue-painting-29.jpg";
+import painting5 from "@/src/assets/photos/painting/delftware-painting-22.jpg";
+import painting6 from "@/src/assets/photos/painting/delft-blue-painting-25.jpg";
+import painting7 from "@/src/assets/photos/painting/delft-blue-ceramic-art-28.jpg";
+import painting8 from "@/src/assets/photos/painting/blue-white-porcelain-painting-11.jpg";
+import painting9 from "@/src/assets/photos/painting/delftware-painting-30.jpg";
 import { useLocale } from "@/lib/i18n";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const paintingGallery = [paintingImg1, paintingImg2, paintingImg3, paintingImg4, paintingImg5, paintingImg6];
+const paintingGallery = [
+  { img: painting1, alt: "Lydia hand-painting a Delft Blue plate" },
+  { img: painting2, alt: "Hand-painted Delft Blue plate of Girl with a Pearl Earring" },
+  { img: painting3, alt: "Delft Blue ginger jar with a painted cat" },
+  { img: painting4, alt: "Delft Blue plate with a painted peacock" },
+  { img: painting5, alt: "Girl with a Pearl Earring plate in progress" },
+  { img: painting6, alt: "Delft Blue windmill plates being painted" },
+  { img: painting7, alt: "Hand-painted Delft Blue tile with a cow" },
+  { img: painting8, alt: "Hand-painted Delft Blue floral board" },
+  { img: painting9, alt: "Hand-painted Delft Blue tray" },
+];
 
 export default function AboutSection({ showPainting = true }: { showPainting?: boolean }) {
   const { t, locale } = useLocale();
@@ -79,9 +92,9 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
               transition={{ duration: 0.7, ease }}
             >
               {img1Url ? (
-                <img src={img1Url} alt="Placeholder image" className="w-full h-full object-cover" />
+                <img src={img1Url} alt="Lydia Szubert, Delft Blue tattoo artist" className="w-full h-full object-cover" />
               ) : (
-                <Image src={limeTattoo} alt="Placeholder image" fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
+                <Image src={artistPortrait} alt="Lydia Szubert, Delft Blue tattoo artist" fill className="object-cover object-top" sizes="(max-width: 1024px) 50vw, 25vw" />
               )}
             </motion.div>
 
@@ -93,9 +106,9 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
               transition={{ duration: 0.7, ease, delay: 0.15 }}
             >
               {img2Url ? (
-                <img src={img2Url} alt="Placeholder image" className="w-full h-full object-cover" />
+                <img src={img2Url} alt="Lydia tattooing a Delft Blue design" className="w-full h-full object-cover" />
               ) : (
-                <Image src={dogsTattoo} alt="Placeholder image" fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
+                <Image src={artistAtWork} alt="Lydia tattooing a Delft Blue design" fill className="object-cover object-[60%_center]" sizes="(max-width: 1024px) 50vw, 25vw" />
               )}
             </motion.div>
           </div>
@@ -124,7 +137,7 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
             </div>
 
             <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
-              {paintingGallery.map((img, i) => (
+              {paintingGallery.map(({ img, alt }, i) => (
                 <motion.div
                   key={i}
                   className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-soft"
@@ -133,7 +146,7 @@ export default function AboutSection({ showPainting = true }: { showPainting?: b
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, ease, delay: (i % 3) * 0.1 }}
                 >
-                  <Image src={img} alt="Placeholder image" fill className="object-cover" sizes="(max-width: 768px) 50vw, 33vw" />
+                  <Image src={img} alt={alt} fill className="object-cover" sizes="(max-width: 768px) 50vw, 33vw" />
                 </motion.div>
               ))}
             </div>

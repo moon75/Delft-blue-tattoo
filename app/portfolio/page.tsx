@@ -9,19 +9,7 @@ import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
 import type { StaticImageData } from "next/image";
 
-import birdImg        from "@/src/assets/images/stock-8.jpg";
-import dogsImg        from "@/src/assets/images/stock-9.jpg";
-import tigerImg       from "@/src/assets/images/stock-1.jpg";
-import botanicalImg   from "@/src/assets/images/stock-2.jpg";
-import portraitImg    from "@/src/assets/images/stock-3.jpg";
-import flowerImg      from "@/src/assets/images/stock-4.jpg";
-import limeImg        from "@/src/assets/images/stock-5.jpg";
-import cherryImg      from "@/src/assets/images/stock-6.jpg";
-import daffodilImg    from "@/src/assets/images/stock-7.jpg";
-import healedImg      from "@/src/assets/images/stock-8.jpg";
-import femBotImg      from "@/src/assets/images/stock-9.jpg";
-import poppyImg       from "@/src/assets/images/stock-1.jpg";
-import coverupImg     from "@/src/assets/images/stock-2.jpg";
+import { portfolioPhotos } from "@/lib/portfolioPhotos";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -46,21 +34,13 @@ interface StaticItem {
   staticSrc: StaticImageData;
 }
 
-const staticFallback: StaticItem[] = [
-  { _id: "s1", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 1, staticSrc: birdImg },
-  { _id: "s2", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 2, staticSrc: dogsImg },
-  { _id: "s3", alt: "Placeholder tattoo image", categories: ["healed"], order: 3, staticSrc: tigerImg },
-  { _id: "s4", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 4, staticSrc: botanicalImg },
-  { _id: "s5", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 5, staticSrc: portraitImg },
-  { _id: "s6", alt: "Placeholder tattoo image", categories: ["healed"], order: 6, staticSrc: flowerImg },
-  { _id: "s7", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 7, staticSrc: limeImg },
-  { _id: "s8", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 8, staticSrc: cherryImg },
-  { _id: "s9", alt: "Placeholder tattoo image", categories: ["healed"], order: 9, staticSrc: daffodilImg },
-  { _id: "s10", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 10, staticSrc: healedImg },
-  { _id: "s11", alt: "Placeholder tattoo image", categories: ["delftBlueRealism"], order: 11, staticSrc: femBotImg },
-  { _id: "s12", alt: "Placeholder tattoo image", categories: ["healed"], order: 12, staticSrc: poppyImg },
-  { _id: "s13", alt: "Placeholder tattoo image", categories: ["delftBlue"], order: 13, staticSrc: coverupImg },
-];
+const staticFallback: StaticItem[] = portfolioPhotos.map((p, i) => ({
+  _id: p.id,
+  alt: p.alt,
+  categories: p.categories,
+  order: i + 1,
+  staticSrc: p.src,
+}));
 
 const QUERY = `*[_type == "portfolioImage"] | order(order asc) {
   _id, alt, categories, order, image
