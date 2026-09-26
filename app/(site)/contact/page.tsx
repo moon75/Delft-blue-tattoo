@@ -5,12 +5,14 @@ import { motion } from "framer-motion";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import { WhatsAppIcon } from "@/components/WhatsAppFloat";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { useLocale, withSlots } from "@/lib/i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 
 export default function ContactPage() {
   const settings = useSiteSettings();
+  const { t } = useLocale();
   const [fields, setFields] = useState({ name: "", email: "", idea: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -48,7 +50,7 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease }}
           >
-            Contact
+            {t("contact.heading")}
           </motion.h1>
           <motion.p
             className="mt-4 text-ink/90 text-[15px] max-w-lg leading-relaxed"
@@ -56,7 +58,7 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease, delay: 0.15 }}
           >
-            The fastest way to reach me is via WhatsApp. For general questions you are welcome to use the form below.
+            {t("contact.intro")}
           </motion.p>
         </div>
       </section>
@@ -71,28 +73,28 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="flex flex-col gap-8">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  <Field label="Name" name="name" value={fields.name} onChange={handleChange} required />
-                  <Field label="Email" name="email" type="email" value={fields.email} onChange={handleChange} required />
+                  <Field label={t("contact.name")} name="name" value={fields.name} onChange={handleChange} required />
+                  <Field label={t("contact.email")} name="email" type="email" value={fields.email} onChange={handleChange} required />
                 </div>
 
                 <Field
-                  label="Tattoo idea (optional)"
+                  label={t("contact.idea")}
                   name="idea"
-                  placeholder="e.g. Delft Blue tulip design, forearm"
+                  placeholder={t("contact.ideaPlaceholder")}
                   value={fields.idea}
                   onChange={handleChange}
                 />
 
                 <div className="flex flex-col gap-2">
                   <label className="text-[15px] text-ink/90 select-none">
-                    Message
+                    {t("contact.message")}
                   </label>
                   <textarea
                     name="message"
                     value={fields.message}
                     onChange={handleChange}
                     rows={5}
-                    placeholder="Anything else you'd like to share…"
+                    placeholder={t("contact.messagePlaceholder")}
                     className="w-full bg-transparent border-b border-sage/30 focus:border-sage outline-none text-ink text-[15px] leading-relaxed resize-none py-2 transition-colors placeholder:text-ink/25"
                   />
                 </div>
@@ -102,7 +104,7 @@ export default function ContactPage() {
                     type="submit"
                     className="bg-sage text-white text-[11px] tracking-[0.28em] uppercase px-8 py-3.5 rounded-md hover:bg-sage-dark transition-colors"
                   >
-                    Send message
+                    {t("contact.send")}
                   </button>
                   {sent && (
                     <motion.p
@@ -110,16 +112,19 @@ export default function ContactPage() {
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                     >
-                      ✓ Opening your email client…
+                      {t("contact.sending")}
                     </motion.p>
                   )}
                 </div>
 
                 <p className="text-ink/35 text-[12px] leading-relaxed -mt-2">
-                  This will open your email app. For a faster response, message me on{" "}
-                  <a href={settings.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-sage underline underline-offset-2">
-                    WhatsApp
-                  </a>.
+                  {withSlots(t("contact.formNote"), {
+                    whatsapp: (
+                      <a href={settings.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-sage underline underline-offset-2">
+                        WhatsApp
+                      </a>
+                    ),
+                  })}
                 </p>
               </form>
             </FadeIn>
@@ -129,7 +134,7 @@ export default function ContactPage() {
 
               {/* WhatsApp CTA */}
               <div className="bg-sage/8 rounded-xl p-6 flex flex-col gap-3 border border-sage/15">
-                <p className="text-[15px] text-sage/70">Fastest response</p>
+                <p className="text-[15px] text-sage/70">{t("contact.fastest")}</p>
                 <a
                   href={settings.whatsappUrl}
                   target="_blank"
@@ -137,25 +142,25 @@ export default function ContactPage() {
                   className="inline-flex items-center gap-3 bg-sage text-white text-[11px] tracking-[0.22em] uppercase px-5 py-3 rounded-md hover:bg-sage-dark transition-colors w-fit"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  Message on WhatsApp
+                  {t("cta.whatsappLong")}
                 </a>
                 <p className="text-ink/90 text-[13px]">{settings.phone}</p>
               </div>
 
               {/* Email */}
-              <InfoBlock label="Email">
+              <InfoBlock label={t("contact.email")}>
                 <a href={`mailto:${settings.email}`} className="text-ink/90 hover:text-sage transition-colors text-[15px]">
                   {settings.email}
                 </a>
               </InfoBlock>
 
               {/* Address */}
-              <InfoBlock label="Studio">
+              <InfoBlock label={t("contact.studio")}>
                 <address className="not-italic text-ink/90 text-[15px] leading-relaxed">
                   <strong className="text-ink/90 font-normal">{settings.studio}</strong><br />
                   {settings.addressLine1}<br />
                   {settings.addressLine2}, {settings.addressLine3}<br />
-                  Netherlands
+                  {t("contact.country")}
                 </address>
                 <a
                   href={`https://maps.google.com/maps?q=${encodeURIComponent(settings.mapsQuery)}`}
@@ -163,20 +168,20 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="mt-2 inline-block text-[11px] tracking-[0.2em] uppercase text-sage border-b border-sage/40 pb-px hover:border-sage transition-colors"
                 >
-                  Open in Google Maps →
+                  {t("contact.openMaps")}
                 </a>
               </InfoBlock>
 
               {/* Hours */}
-              <InfoBlock label="Working hours">
+              <InfoBlock label={t("footer.workingHours")}>
                 <div className="text-ink/90 text-[15px] leading-relaxed">
-                  <p>Wed – Thursday &nbsp;·&nbsp; 10:00–17:00</p>
-                  <p>Saturday &nbsp;·&nbsp; 10:00–17:00</p>
+                  <p>{t("footer.daysOpen1")} &nbsp;·&nbsp; {t("footer.hoursOpen")}</p>
+                  <p>{t("footer.daysOpen2")} &nbsp;·&nbsp; {t("footer.hoursOpen")}</p>
                 </div>
               </InfoBlock>
 
               {/* Socials */}
-              <InfoBlock label="Follow">
+              <InfoBlock label={t("contact.follow")}>
                 <div className="flex flex-col gap-2.5">
                   {[
                     { href: settings.instagram, label: "Instagram", Icon: InstagramIcon },

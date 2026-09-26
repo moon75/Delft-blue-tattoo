@@ -2,6 +2,7 @@ import type { StructureResolver } from "sanity/structure";
 
 // Page-level documents exist exactly once, so open them directly instead of as lists.
 export const singletons = [
+  { type: "siteText", title: "Website text" },
   { type: "siteSettings", title: "Site settings" },
   { type: "aboutSection", title: "About page" },
   { type: "bookPage", title: "How to book" },

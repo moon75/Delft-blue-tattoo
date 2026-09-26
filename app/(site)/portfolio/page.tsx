@@ -164,7 +164,7 @@ export default function PortfolioPage() {
 
           {visible.length === 0 && displayItems.length > 0 && (
             <motion.p className="text-center text-ink/40 py-20 text-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              No pieces in this category yet.
+              {t("portfolio.empty")}
             </motion.p>
           )}
         </div>
@@ -181,7 +181,7 @@ export default function PortfolioPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.65, ease }}
           >
-            Interested in a custom piece?
+            {t("portfolio.ctaHeading")}
           </motion.h2>
           <motion.p
             className="text-ink/90 text-[15px] max-w-md leading-relaxed"
@@ -190,7 +190,7 @@ export default function PortfolioPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease, delay: 0.1 }}
           >
-            Reach out via WhatsApp to discuss your idea — no commitment required.
+            {t("portfolio.ctaText")}
           </motion.p>
           <motion.a
             href={contact.whatsappUrl}

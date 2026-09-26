@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useLocale } from "@/lib/i18n";
 
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -11,6 +12,7 @@ import InformationSection from "@/components/InformationSection";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function HomePage() {
+  const { t } = useLocale();
 
   return (
     <>
@@ -30,7 +32,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Important to know before booking
+            {t("home.importantHeading")}
           </motion.p>
           <motion.h2
             className="text-sage leading-tight mb-4"
@@ -40,7 +42,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease }}
           >
-            Terms & conditions
+            {t("home.termsHeading")}
           </motion.h2>
           <motion.p
             className="text-ink/90 text-[15px] leading-relaxed max-w-lg mx-auto mb-7"
@@ -49,7 +51,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.55, ease, delay: 0.1 }}
           >
-            Please take a moment to read through the studio policies, deposit rules and booking conditions before getting in touch.
+            {t("home.termsText")}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -61,7 +63,7 @@ export default function HomePage() {
               href="/information/terms"
               className="inline-block bg-sage text-white text-[11px] tracking-[0.28em] uppercase px-8 py-3.5 rounded-md hover:bg-sage-dark transition-colors"
             >
-              Read Terms & Conditions →
+              {t("home.termsLink")}
             </Link>
           </motion.div>
         </div>

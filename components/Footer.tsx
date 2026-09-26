@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useLocale } from "@/lib/i18n";
+import { useLocale, withSlots } from "@/lib/i18n";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import { WhatsAppIcon } from "./WhatsAppFloat";
 
@@ -41,15 +41,17 @@ export default function Footer() {
             >
               <div className="max-w-md p-6 md:p-8 rounded-2xl">
                 <h3 className="text-sage-dark font-sans mb-2" style={{ fontFamily: "var(--font-catamaran), sans-serif", fontSize: "1.6rem" }}>
-                  Say hi!
+                  {t("footer.sayHi")}
                 </h3>
                 <p className="text-[15px] md:text-base text-ink/90 leading-relaxed mb-3">
-                  Feel free to reach out anytime through WhatsApp using the link below or on <strong>{settings.phone}</strong>.
+                  {withSlots(t("footer.reachOut"), { phone: <strong>{settings.phone}</strong> })}
                 </p>
                 <p className="text-[15px] md:text-base text-ink/90 leading-relaxed mb-3">
-                  If WhatsApp isn&apos;t possible, you can also email me at <a href={`mailto:${settings.email}`} className="underline">{settings.email}</a>
+                  {withSlots(t("footer.noWhatsApp"), {
+                    email: <a href={`mailto:${settings.email}`} className="underline">{settings.email}</a>,
+                  })}
                 </p>
-                <p className="text-[15px] md:text-base text-ink/90 leading-relaxed mb-5">Looking forward to hearing from you!</p>
+                <p className="text-[15px] md:text-base text-ink/90 leading-relaxed mb-5">{t("footer.lookingForward")}</p>
                 <div className="flex flex-wrap items-center gap-4">
                   <motion.a
                     href={settings.whatsappUrl}
@@ -58,14 +60,14 @@ export default function Footer() {
                     className="inline-flex items-center gap-3 bg-sage-dark text-white px-5 py-2.5 rounded-md text-sm tracking-wider"
                     whileHover={{ scale: 1.04, backgroundColor: "#5E73C6" }}
                     transition={{ duration: 0.2 }}
-                    aria-label="Chat on WhatsApp"
+                    aria-label={t("footer.chatOnWhatsApp")}
                   >
                     <WhatsAppIcon className="h-4 w-4" />
-                    Chat on WhatsApp
+                    {t("footer.chatOnWhatsApp")}
                   </motion.a>
                   <a href={`tel:${settings.phone}`} className="text-ink/90 text-sm">{settings.phone}</a>
                 </div>
-                <p className="mt-4 text-sm text-ink/90 italic">— Lydia Szubert</p>
+                <p className="mt-4 text-sm text-ink/90 italic">{t("footer.signature")}</p>
               </div>
             </motion.div>
           </div>

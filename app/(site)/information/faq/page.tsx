@@ -7,6 +7,7 @@ import { useLocale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
 import { sanityClient } from "@/lib/sanity";
+import { cmsImageProps } from "@/lib/sanityImage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -17,7 +18,7 @@ export default function FaqPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "faqPage"][0]{ faqs }`).then(setCms).catch(() => {});
+    sanityClient.fetch(`*[_type == "faqPage"][0]{ faqs, image }`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
@@ -53,7 +54,7 @@ export default function FaqPage() {
       {/* Hero */}
       <section className="relative h-[320px] md:h-[400px] overflow-hidden">
         <Image
-          src={tattoocolours}
+          {...cmsImageProps(cms?.image, tattoocolours, 1920, true)}
           alt="Canal and bridge in Delft"
           fill
           priority

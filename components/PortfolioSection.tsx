@@ -144,7 +144,7 @@ export default function PortfolioSection() {
             href="/portfolio"
             className="text-[11px] tracking-[0.28em] uppercase text-sage border-b border-sage/40 pb-px hover:border-sage transition-colors"
           >
-            View full portfolio →
+            {t("home.viewPortfolio")}
           </Link>
         </motion.div>
       </div>

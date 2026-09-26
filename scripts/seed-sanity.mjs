@@ -1,11 +1,12 @@
 // Builds an NDJSON import of the site's current content (texts from lib/dictionary.ts,
-// photos from src/assets/photos) so the Sanity Studio starts filled in, not empty.
+// photos from src/assets) so the Sanity Studio starts filled in, not empty.
 //
 //   node scripts/seed-sanity.mjs > /tmp/seed.ndjson
 //   npx sanity dataset import /tmp/seed.ndjson production --missing
 //
 // --missing only creates documents that don't exist yet, so re-running never
-// overwrites edits made in the Studio.
+// overwrites edits made in the Studio. To add fields that are new since the first
+// import to existing documents, use scripts/sanity-fill-missing.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -23,13 +24,18 @@ function loadTs(p) {
 }
 
 const { dictionary } = loadTs("lib/dictionary.ts");
+const { isSiteTextKey } = loadTs("lib/siteTextKeys.ts");
 const { en, nl } = dictionary;
 const both = (get, name) => ({ [`${name}_en`]: get(en), [`${name}_nl`]: get(nl) });
-const image = (file, extra = {}) => ({
+const imageAt = (file, extra = {}) => ({
   _type: "image",
-  _sanityAsset: `image@file://${path.join(root, "src/assets/photos", file)}`,
+  _sanityAsset: `image@file://${path.join(root, file)}`,
   ...extra,
 });
+const image = (file, extra = {}) => imageAt(path.join("src/assets/photos", file), extra);
+// The photo a page imports under `name`, e.g. `import heroImg from "@/src/assets/..."`
+const imported = (source, name, extra = {}) =>
+  imageAt(source.match(new RegExp(`import ${name}\\s+from "@/([^"]+)"`))[1], extra);
 let key = 0;
 const k = () => `k${(key++).toString(36)}`;
 const docs = [];
@@ -77,9 +83,19 @@ docs.push({
   heroImage: image("home/delft-blue-tattoo-delft-homepage-01.jpg"),
 });
 
+const book = read("app/(site)/information/book/page.tsx");
+const importedList = (source, listName) =>
+  source
+    .match(new RegExp(`const ${listName} = \\[([^\\]]+)\\]`))[1]
+    .split(",")
+    .map((name) => imported(source, name.trim(), { _key: k() }));
 docs.push({
   _id: "bookPage",
   _type: "bookPage",
+  goodReferences: importedList(book, "goodRefs"),
+  broadReferences: importedList(book, "moreRefs"),
+  wrongPlacementPhotos: importedList(book, "wrongPhotos"),
+  rightPlacementPhotos: importedList(book, "rightPhotos"),
   steps: [1, 2, 3, 4, 5].map((n) => ({
     _key: k(),
     _type: "object",
@@ -91,6 +107,7 @@ docs.push({
 docs.push({
   _id: "faqPage",
   _type: "faqPage",
+  image: imported(read("app/(site)/information/faq/page.tsx"), "tattoocolours"),
   faqs: [1, 2, 3, 4, 5, 6, 7].map((n) => ({
     _key: k(),
     _type: "object",
@@ -101,9 +118,13 @@ docs.push({
 });
 
 const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const terms = read("app/(site)/information/terms/page.tsx");
 docs.push({
   _id: "termsPage",
   _type: "termsPage",
+  image1: imported(terms, "botanicalImg"),
+  image2: imported(terms, "cherryImg"),
+  image3: imported(terms, "birdImg"),
   ...both((d) => d.terms.intro, "intro"),
   policies: range(7).map((n) => ({
     _key: k(),
@@ -132,7 +153,41 @@ docs.push({
   avoidItems: constArray("defaultAvoidItems"),
   importantInfo: constArray("defaultImportantInfo"),
   clientDeclaration: constArray("defaultClientDeclaration"),
+  schedule: constArray("defaultSchedule").map((item) => ({ _key: k(), _type: "object", ...item })),
+  heroImage: imported(aftercare, "heroImg"),
+  prepareImage: imported(aftercare, "waterImg"),
+  soapImage: imported(aftercare, "unicuraImg"),
+  infoImage: imported(aftercare, "aftercareImg"),
 });
+
+// Website text: every dictionary text the Studio's "Website text" document shows, as { en, nl }.
+function siteTextFields(enPart, nlPart, prefix) {
+  const out = {};
+  for (const [key, value] of Object.entries(enPart)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key;
+    if (!isSiteTextKey(fullKey)) continue;
+    if (typeof value === "string") {
+      out[key] = { _type: value.length > 60 || value.includes("\n") ? "localizedText" : "localizedString", en: value, nl: nlPart[key] };
+    } else {
+      const nested = siteTextFields(value, nlPart[key], fullKey);
+      if (Object.keys(nested).length) out[key] = nested;
+    }
+  }
+  return out;
+}
+docs.push({ _id: "siteText", _type: "siteText", ...siteTextFields(en, nl, "") });
+
+// Flash designs, in the same order as lib/flashPhotos.ts
+const flashSrc = read("lib/flashPhotos.ts");
+[...flashSrc.matchAll(/import \w+ from "@\/src\/assets\/photos\/(flash\/[^"]+)";/g)].forEach(([, file], i) =>
+  docs.push({
+    _id: `flash-${String(i + 1).padStart(2, "0")}`,
+    _type: "flashDesign",
+    image: image(file),
+    title: `${en.flash.designAlt} ${i + 1}`,
+    order: i + 1,
+  }),
+);
 
 const missing = docs.flatMap((d) => Object.entries(d)).filter(([, v]) => v === undefined);
 if (missing.length) throw new Error(`Missing values: ${missing.map(([f]) => f).join(", ")}`);

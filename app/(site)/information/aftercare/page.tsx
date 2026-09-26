@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
 import { useSiteSettings } from "@/lib/useSiteSettings";
 import { sanityClient } from "@/lib/sanity";
+import { cmsImageProps } from "@/lib/sanityImage";
+import { useLocale } from "@/lib/i18n";
 
 import heroImg     from "@/src/assets/photos/aftercare/delft-blue-tattoo-aftercare-01.jpg";
 import waterImg    from "@/src/assets/images/Water.png";
@@ -55,7 +57,7 @@ const defaultClientDeclaration = [
   "I understand that I am responsible for carefully reviewing and approving the spelling, design, placement, sizing, and intended meaning of the tattoo before tattooing.",
 ];
 
-const schedule = [
+const defaultSchedule = [
   { time: "10:00",        note: "Appointment begins" },
   { time: "10:00–11:00", note: "Discuss tattoo stencilization — stencil is made and placed" },
   { time: "11:00",        note: "Start tattooing" },
@@ -66,6 +68,7 @@ const schedule = [
 
 export default function AftercarePage() {
   const settings = useSiteSettings();
+  const { t } = useLocale();
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
@@ -77,13 +80,14 @@ export default function AftercarePage() {
   const avoidItems        = cms?.avoidItems        ?? defaultAvoidItems;
   const importantInfo     = cms?.importantInfo     ?? defaultImportantInfo;
   const clientDeclaration = cms?.clientDeclaration ?? defaultClientDeclaration;
+  const schedule: { time: string; note: string }[] = cms?.schedule ?? defaultSchedule;
 
   return (
     <>
       {/* ── Hero ── */}
       <section className="relative h-[340px] md:h-[420px] overflow-hidden">
         <Image
-          src={heroImg}
+          {...cmsImageProps(cms?.heroImage, heroImg, 1920, true)}
           alt="Lydia tattooing a client in the studio"
           fill
           priority
@@ -104,7 +108,7 @@ export default function AftercarePage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease }}
           >
-            Aftercare
+            {t("aftercare.title")}
           </motion.h1>
         </div>
       </section>
@@ -118,10 +122,10 @@ export default function AftercarePage() {
               className="text-sage leading-[1.05]"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2.4rem, 5vw, 4rem)" }}
             >
-              How to prepare
+              {t("aftercare.prepareHeading")}
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
-            <p className="mt-4 text-ink/90 text-[13px] italic">Last updated 2025</p>
+            <p className="mt-4 text-ink/90 text-[13px] italic">{t("aftercare.lastUpdated")}</p>
           </FadeIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 lg:gap-16 items-start">
@@ -147,14 +151,14 @@ export default function AftercarePage() {
             <FadeIn delay={0.2} className="hidden lg:block sticky top-28">
               <div className="overflow-hidden rounded-xl shadow-soft">
                 <Image
-                  src={waterImg}
+                  {...cmsImageProps(cms?.prepareImage, waterImg, 640)}
                   alt="Keeping hydrated before your tattoo appointment"
                   className="w-full h-auto object-cover"
                   sizes="320px"
                 />
               </div>
               <p className="mt-4 text-ink/90 text-[12px] italic text-center leading-snug">
-                Stay hydrated and moisturise daily in the week before your appointment.
+                {t("aftercare.prepareCaption")}
               </p>
             </FadeIn>
           </div>
@@ -170,11 +174,11 @@ export default function AftercarePage() {
               className="text-sage leading-none"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2.4rem, 5vw, 4rem)" }}
             >
-              Aftercare
+              {t("aftercare.aftercareHeading")}
             </h2>
             <div className="mt-4 mx-auto h-px w-20 bg-sage/30" />
             <p className="mt-5 text-ink/90 text-[15px] max-w-xl mx-auto leading-relaxed">
-              A tattoo is a wound and can get infected. It takes on average 6 weeks for a tattoo to heal. The following steps will ensure your tattoo heals well.
+              {t("aftercare.aftercareIntro")}
             </p>
           </FadeIn>
 
@@ -199,14 +203,14 @@ export default function AftercarePage() {
             <FadeIn delay={0.2} className="hidden lg:block sticky top-28">
               <div className="overflow-hidden rounded-xl shadow-soft bg-bone p-6 flex items-center justify-center">
                 <Image
-                  src={unicuraImg}
+                  {...cmsImageProps(cms?.soapImage, unicuraImg, 560)}
                   alt="Uni Cura antibacterial soap — recommended for tattoo aftercare"
                   className="w-full h-auto object-contain max-h-56"
                   sizes="280px"
                 />
               </div>
               <p className="mt-3 text-ink/90 text-[12px] italic text-center">
-                Recommended: Uni Cura antibacterial soap
+                {t("aftercare.soapCaption")}
               </p>
             </FadeIn>
           </div>
@@ -225,11 +229,11 @@ export default function AftercarePage() {
                 className="text-sage leading-[1.05] mb-6"
                 style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4vw, 3rem)" }}
               >
-                Important information
+                {t("aftercare.importantHeading")}
               </h2>
               <div className="overflow-hidden rounded-xl shadow-soft">
                 <Image
-                  src={aftercareImg}
+                  {...cmsImageProps(cms?.infoImage, aftercareImg, 600)}
                   alt="Tattoo aftercare"
                   className="w-full h-auto object-cover"
                   sizes="300px"
@@ -255,7 +259,7 @@ export default function AftercarePage() {
                   className="text-sage mb-5"
                   style={{ fontFamily: "var(--font-cormorant), serif", fontWeight: 600, fontSize: "1.35rem", letterSpacing: "0.01em" }}
                 >
-                  Avoid the following for the first 6 weeks
+                  {t("aftercare.avoidHeading")}
                 </h3>
                 <div className="grid grid-cols-2 gap-x-8 gap-y-2">
                   {avoidItems.map((item: string) => (
@@ -279,7 +283,7 @@ export default function AftercarePage() {
               className="text-sage leading-[1.05]"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              Client declaration
+              {t("aftercare.declarationHeading")}
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
           </FadeIn>
@@ -305,10 +309,10 @@ export default function AftercarePage() {
               className="text-sage leading-none"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              Day session schedule
+              {t("aftercare.scheduleHeading")}
             </h2>
             <div className="mt-4 mx-auto h-px w-20 bg-sage/30" />
-            <p className="mt-4 text-ink/90 text-[14px]">Full day sessions typically run from 10:00 to 16:30.</p>
+            <p className="mt-4 text-ink/90 text-[14px]">{t("aftercare.scheduleIntro")}</p>
           </FadeIn>
 
           <FadeInStagger className="flex flex-col" stagger={0.08}>
@@ -340,7 +344,7 @@ export default function AftercarePage() {
               className="text-sage leading-none"
               style={{ fontFamily: "var(--font-androgy), serif", fontWeight: "normal", fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              How to get there
+              {t("aftercare.gettingThereHeading")}
             </h2>
             <div className="mt-3 h-px w-20 bg-sage/30" />
           </FadeIn>
@@ -356,10 +360,10 @@ export default function AftercarePage() {
               <address className="not-italic text-ink/90 text-[15px] leading-relaxed mb-5">
                 {settings.addressLine1}<br />
                 {settings.addressLine2}, {settings.addressLine3}<br />
-                Netherlands
+                {t("aftercare.country")}
               </address>
               <p className="text-ink/90 text-[15px] leading-relaxed mb-4">
-                Sapphire Ink is just a 5 minute walk from Delft Central Station — right in front of the HEMA in the city centre. I strongly recommend coming by public transport as parking in Delft is expensive and fines are strictly enforced.
+                {t("aftercare.gettingThereText")}
               </p>
               <a
                 href={`https://maps.google.com/maps?q=${encodeURIComponent(settings.mapsQuery)}`}
@@ -367,20 +371,18 @@ export default function AftercarePage() {
                 rel="noopener noreferrer"
                 className="inline-block text-[11px] tracking-[0.22em] uppercase text-sage border-b border-sage/40 pb-px hover:border-sage transition-colors"
               >
-                Open in Google Maps →
+                {t("aftercare.openMaps")}
               </a>
             </FadeIn>
 
             <FadeIn delay={0.15}>
               <div className="bg-sage/8 border border-sage/15 rounded-xl p-6 md:p-8">
-                <p className="text-ink/90 text-[15px] mb-3">Coming by car</p>
+                <p className="text-ink/90 text-[15px] mb-3">{t("aftercare.carHeading")}</p>
                 <p className="text-ink/90 text-[15px] leading-relaxed mb-5">
-                  The nearest parking is <strong className="text-ink/90 font-normal">Marktgarage Delft</strong> — full day rate approximately <strong className="text-ink/90 font-normal">€18</strong>. You can also park for free near IKEA Delft and walk into the city centre.
+                  {t("aftercare.carText")}
                 </p>
-                <address className="not-italic text-ink/90 text-[14px] leading-relaxed">
-                  ParkerenDelft BV<br />
-                  Markt, Willem Naghelstraat 1<br />
-                  2612 XD Delft
+                <address className="not-italic text-ink/90 text-[14px] leading-relaxed whitespace-pre-line">
+                  {t("aftercare.parkingAddress")}
                 </address>
               </div>
             </FadeIn>
@@ -393,14 +395,14 @@ export default function AftercarePage() {
         <div className="max-w-6xl mx-auto px-6 text-center">
           <FadeIn>
             <p className="text-ink/90 text-[15px] leading-relaxed">
-              Any questions about preparation or aftercare?{" "}
+              {t("aftercare.questions")}{" "}
               <a
                 href={settings.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sage underline underline-offset-2 hover:text-sage-dark transition-colors"
               >
-                Message me on WhatsApp
+                {t("aftercare.questionsLink")}
               </a>
               .
             </p>

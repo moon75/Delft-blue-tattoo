@@ -5,6 +5,24 @@ export const termsPage = defineType({
   title: "Terms & Conditions",
   type: "document",
   fields: [
+    defineField({
+      name: "image1",
+      title: "Photo 1 (beside the introduction)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "image2",
+      title: "Photo 2 (beside Please do not…)",
+      type: "image",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "image3",
+      title: "Photo 3 (beside Deposit rules)",
+      type: "image",
+      options: { hotspot: true },
+    }),
     defineField({ name: "intro_en", title: "Introduction (English)", type: "text", rows: 3 }),
     defineField({ name: "intro_nl", title: "Introduction (Dutch)", type: "text", rows: 3 }),
     defineField({

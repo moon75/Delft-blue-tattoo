@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useState, useEffect } from "react";
 import { useLocale } from "@/lib/i18n";
 import { contact } from "@/lib/contact";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
 import { sanityClient } from "@/lib/sanity";
+import { cmsImageProps } from "@/lib/sanityImage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,14 +33,17 @@ export default function BookPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "bookPage"][0]{ steps }`).then(setCms).catch(() => {});
+    sanityClient.fetch(`*[_type == "bookPage"][0]{ steps, goodReferences, broadReferences, wrongPlacementPhotos, rightPlacementPhotos }`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
-  const step = (n: number, field: "heading" | "text") => {
-    if (cms?.steps?.[n - 1]) return cms.steps[n - 1][`${field}_${lang}`] || cms.steps[n - 1][`${field}_en`];
-    return t(`book.step${n}${field === "heading" ? "Heading" : "Text"}`);
+  // Step headings and texts come from the "How to book" document; fallbackKey is the built-in text
+  const step = (n: number, field: "heading" | "text", fallbackKey: string) => {
+    const item = cms?.steps?.[n - 1];
+    return item?.[`${field}_${lang}`] || item?.[`${field}_en`] || t(fallbackKey);
   };
+  const photos = (field: string, fallback: StaticImageData[]) =>
+    cms?.[field]?.length ? cms[field].map((img: any) => cmsImageProps(img, fallback[0], 900, true)) : fallback.map((src) => ({ src }));
 
   return (
     <>
@@ -81,10 +85,10 @@ export default function BookPage() {
                   letterSpacing: "0.01em",
                 }}
               >
-                {step(1, "heading")}
+                {step(1, "heading", "book.step1Heading")}
               </h2>
               <p className="text-ink/90 leading-relaxed text-[15px] mb-4">
-                {t("book.step1Intro")}
+                {step(1, "text", "book.step1Intro")}
               </p>
               <ul className="flex flex-col gap-2 mb-5">
                 {[
@@ -132,10 +136,10 @@ export default function BookPage() {
                   letterSpacing: "0.01em",
                 }}
               >
-                {step(2, "heading")}
+                {step(2, "heading", "book.step2Heading")}
               </h2>
               <p className="text-ink/90 leading-relaxed text-[15px] mb-5">
-                {t("book.step2Text")}
+                {step(2, "text", "book.step2Text")}
               </p>
               <p className="text-ink/90 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
                 {t("book.step2Note")}
@@ -148,10 +152,10 @@ export default function BookPage() {
                 <span className="text-sage font-bold text-base">✓</span> Good references — consistent style
               </p>
               <div className="grid grid-cols-3 gap-3">
-                {goodRefs.map((img, i) => (
+                {photos("goodReferences", goodRefs).map((img: any, i: number) => (
                   <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[3/4] bg-bone">
                     <Image
-                      src={img}
+                      {...img}
                       alt={`Good tattoo reference example ${i + 1}`}
                       fill
                       className="object-cover object-center"
@@ -169,10 +173,10 @@ export default function BookPage() {
               <span className="text-red-400 font-bold text-base">✕</span> Too broad — mixed styles
             </p>
             <div className="grid grid-cols-3 gap-3">
-              {moreRefs.map((img, i) => (
+              {photos("broadReferences", moreRefs).map((img: any, i: number) => (
                 <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[3/4] bg-bone">
                   <Image
-                    src={img}
+                    {...img}
                     alt={`Broad mixed reference example ${i + 4}`}
                     fill
                     className="object-cover object-center"
@@ -205,7 +209,7 @@ export default function BookPage() {
               </h2>
               <div className="h-px w-20 bg-sage/40 mb-5" />
               <p className="text-ink/90 leading-relaxed text-[15px] mb-4">
-                {t("book.step3Intro")}
+                {step(3, "text", "book.step3Intro")}
               </p>
               <ul className="flex flex-col gap-2">
                 {[
@@ -234,10 +238,10 @@ export default function BookPage() {
                     <span className="text-red-400 font-bold text-base">✕</span> Avoid
                   </p>
                   <div className="flex flex-col gap-3">
-                    {wrongPhotos.map((img, i) => (
+                    {photos("wrongPlacementPhotos", wrongPhotos).map((img: any, i: number) => (
                       <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[4/3] bg-white">
                         <Image
-                          src={img}
+                          {...img}
                           alt={`Wrong placement photo example ${i + 1}`}
                           fill
                           className="object-cover object-center"
@@ -255,10 +259,10 @@ export default function BookPage() {
                     <span className="text-sage font-bold text-base">✓</span> Ideal
                   </p>
                   <div className="flex flex-col gap-3">
-                    {rightPhotos.map((img, i) => (
+                    {photos("rightPlacementPhotos", rightPhotos).map((img: any, i: number) => (
                       <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[4/3] bg-white">
                         <Image
-                          src={img}
+                          {...img}
                           alt={`Good placement photo example ${i + 1}`}
                           fill
                           className="object-cover object-center"
@@ -291,10 +295,10 @@ export default function BookPage() {
                   letterSpacing: "0.01em",
                 }}
               >
-                {step(4, "heading")}
+                {step(4, "heading", "book.step4Heading")}
               </h2>
               <p className="text-ink/90 leading-relaxed text-[15px]">
-                {t("book.step4Text")}
+                {step(4, "text", "book.step4Text")}
               </p>
             </FadeIn>
 
@@ -309,10 +313,10 @@ export default function BookPage() {
                   letterSpacing: "0.01em",
                 }}
               >
-                {step(5, "heading")}
+                {step(5, "heading", "book.step5Heading")}
               </h2>
               <p className="text-ink/90 leading-relaxed text-[15px] mb-4">
-                {t("book.step5Text")}
+                {step(5, "text", "book.step5Text")}
               </p>
               <p className="text-ink/90 leading-relaxed text-[14px] italic border-l-2 border-sage/30 pl-4">
                 ✶ {t("book.step5Note")}

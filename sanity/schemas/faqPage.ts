@@ -6,6 +6,13 @@ export const faqPage = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "image",
+      title: "Banner photo",
+      type: "image",
+      options: { hotspot: true },
+      description: "Wide photo at the top of the FAQ page.",
+    }),
+    defineField({
       name: "faqs",
       title: "FAQ Items",
       type: "array",
