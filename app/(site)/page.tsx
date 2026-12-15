@@ -6,6 +6,7 @@ import { useLocale } from "@/lib/i18n";
 
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import StudioSection from "@/components/StudioSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import InformationSection from "@/components/InformationSection";
 
@@ -19,6 +20,7 @@ export default function HomePage() {
       <HeroSection />
 
       <AboutSection showPainting={false} />
+      <StudioSection />
       <PortfolioSection />
       <InformationSection />
 

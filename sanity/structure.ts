@@ -4,6 +4,7 @@ import type { StructureResolver } from "sanity/structure";
 export const singletons = [
   { type: "siteText", title: "Website text" },
   { type: "siteSettings", title: "Site settings" },
+  { type: "studioSection", title: "About the studio (home page)" },
   { type: "aboutSection", title: "About page" },
   { type: "bookPage", title: "How to book" },
   { type: "faqPage", title: "FAQ" },

@@ -9,6 +9,7 @@ import siteLogo from "@/src/assets/images/logo.png";
 import { useLocale } from "@/lib/i18n";
 import { contact } from "@/lib/contact";
 import { sanityClient } from "@/lib/sanity";
+import { urlFor } from "@/lib/sanityImage";
 import LocaleToggle from "./LocaleToggle";
 import { WhatsAppIcon } from "./WhatsAppFloat";
 
@@ -55,11 +56,16 @@ export default function Header() {
   const pathname = usePathname();
   const { t, locale } = useLocale();
   const [cmsTagline, setCmsTagline] = useState<Record<string, string>>({});
+  const [cmsLogo, setCmsLogo] = useState<string | null>(null);
 
   useEffect(() => {
     sanityClient
-      .fetch<{ en?: string; nl?: string }>(`*[_type == "siteSettings"][0]{ "en": tagline_en, "nl": tagline_nl }`)
-      .then((data) => setCmsTagline({ en: data?.en ?? "", nl: data?.nl ?? "" }))
+      .fetch<{ en?: string; nl?: string; logo?: any }>(`*[_type == "siteSettings"][0]{ "en": tagline_en, "nl": tagline_nl, logo }`)
+      .then((data) => {
+        setCmsTagline({ en: data?.en ?? "", nl: data?.nl ?? "" });
+        // Logo uploaded in Site settings replaces the built-in one.
+        if (data?.logo?.asset) setCmsLogo(urlFor(data.logo).width(280).auto("format").url());
+      })
       .catch(() => {});
   }, []);
 
@@ -102,7 +108,8 @@ export default function Header() {
               className="block hover:scale-105 transition-transform duration-500 shrink-0"
             >
               <Image
-                src={siteLogo}
+                src={cmsLogo ?? siteLogo}
+                unoptimized={Boolean(cmsLogo)}
                 alt="Delft Blue Tattoo"
                 priority
                 width={140}

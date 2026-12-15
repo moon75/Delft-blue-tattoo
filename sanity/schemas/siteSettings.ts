@@ -16,6 +16,12 @@ export const siteSettings = defineType({
     defineField({ name: "tiktok", title: "TikTok URL", type: "url" }),
     defineField({ name: "facebook", title: "Facebook URL", type: "url" }),
     defineField({
+      name: "logo",
+      title: "Logo",
+      type: "image",
+      description: "Shown at the top of every page. A square PNG with a transparent background works best.",
+    }),
+    defineField({
       name: "heroImage",
       title: "Hero Image (Homepage banner)",
       type: "image",

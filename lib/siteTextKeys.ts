@@ -5,6 +5,7 @@
 const excluded = [
   /^(tagline|heroTagline)$/, // Site settings
   /^about\./, // About page
+  /^studio\./, // About the studio (home page)
   /^faq\.[qa]\d+$/, // FAQ
   /^terms\.(intro|pol\d+(Text)?|dep\d+|dont\d+(Text)?)$/, // Terms & conditions
   /^book\.(step\dHeading|step1Intro|step2Text|step3Intro|step4Text|step5Text)$/, // How to book

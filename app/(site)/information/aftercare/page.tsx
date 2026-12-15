@@ -66,21 +66,81 @@ const defaultSchedule = [
   { time: "16:00–16:30", note: "A photo of the tattoo is made and the tattoo is wrapped up" },
 ];
 
+// Dutch versions of the lists above, shown when the site is in Dutch and the
+// matching Dutch list in the Studio is still empty.
+const defaultPrepareStepsNl = [
+  "Eet een goed ontbijt en neem lunch, snacks en suikerhoudende drankjes mee die je tijdens de pauze kunt nuttigen. Eet of drink alsjeblieft niet in de tattooruimte.",
+  "Koop Bepanthen Beschermende 24h of Bepanthen Baby crème (bij Etos of Albert Heijn). Je begint ermee op de avond na de afspraak.",
+  "Zorg voor een goede nachtrust en drink geen alcohol de avond ervoor.",
+  "Draag kleding die vies mag worden van inkt en geen strakke kleding over de plek van de tattoo.",
+  "Neem iets mee om jezelf af te leiden — Netflix en een koptelefoon werken goed.",
+  "In de winter kan het wat koud zijn. Neem gerust een dun dekentje mee om warm te blijven, en handschoenen als we op je arm tatoeëren.",
+  "Verdovingscrème kan helpen. Ik raad TK15 verdovingscrème aan. Die moet een uur voor de afspraak worden aangebracht. Laat het me weten als je die wilt gebruiken.",
+  "Gehydrateerde huid is makkelijker te tatoeëren, dus drink voldoende in de week voor de afspraak.",
+  "Smeer je huid 1–2 keer per dag in, de hele week voor de afspraak.",
+  "Neem snacks en drinken mee om je suikerspiegel op peil te houden op de dag van de afspraak.",
+];
+
+const defaultAftercareStepsNl = [
+  "Haal 2 uur na de afspraak het verband eraf. Heb je second skin, haal die dan na 1–2 dagen weg.",
+  "Was je handen met antibacteriële zeep en was daarna je tattoo met dezelfde zeep. Ik raad Uni Cura aan.",
+  "Dep de tattoo droog met een schone handdoek en breng een dun laagje Bepanthen crème aan.",
+  "Herhaal dit 2–3 keer per dag gedurende de eerste twee weken.",
+];
+
+const defaultAvoidItemsNl = ["Zwemmen", "Baden", "Direct zonlicht", "Sauna's", "Zonnebank", "Niet aan de tattoo krabben of zitten", "Niet sporten (minimaal 2 dagen)", "Geen schurende kleding", "Geen vieze kleding"];
+
+const defaultImportantInfoNl = [
+  "Tatoeëren is een behandeling waarbij de huid wordt doorgeprikt. Ondanks goede hygiëne, techniek en nazorg kunnen er risico's, complicaties of genezingsreacties optreden.",
+  "Het genezingsresultaat verschilt per persoon en kan worden beïnvloed door huidtype, leeftijd, medicijnen, plaatsing, levensstijl, blootstelling aan de zon, immuunreactie, littekenweefsel, nazorg en de algehele conditie van de huid.",
+  "Een droge, oudere, dunne, beschadigde, uitgedroogde of door de zon aangetaste huid kan invloed hebben op hoe goed de inkt blijft zitten, de kleurverzadiging, de details en de genezing, en kan de kans op uitlopen van inkt (blowouts) vergroten.",
+  "Bepaalde plekken, zoals handen, vingers, voeten, gewrichten, ribben en andere plekken die veel bewegen, zijn gevoeliger voor vervagen, vervormen, uitlopen of ongelijkmatige genezing.",
+  "Als het tatoeëren eenmaal begonnen is, kunnen toevoegingen, een nieuw ontwerp of wijzigingen in de compositie buiten het oorspronkelijk afgesproken project vallen en als extra tattoowerk worden gezien.",
+];
+
+const defaultClientDeclarationNl = [
+  "Ik heb goed nagedacht over deze tattoo en heb er vrijwillig voor gekozen.",
+  "Ik ben schriftelijk geïnformeerd over de mogelijke risico's op infectie, genezingscomplicaties, allergische reacties en andere risico's van tatoeëren (zie de informatie hieronder).",
+  "Ik heb schriftelijke nazorginstructies voor mijn tattoo ontvangen.",
+  "Ik ben op dit moment niet onder invloed van alcohol, drugs, medicijnen of andere middelen die mijn oordeel of mijn vermogen om toestemming te geven kunnen beïnvloeden.",
+  "Ik begrijp dat een of meer van de volgende aandoeningen de risico's van tatoeëren kunnen vergroten, zoals bloedingen, infecties, allergische reacties, vertraagde genezing, littekens of een onbevredigend genezen resultaat, en dat extra voorzichtigheid, uitstel van de behandeling of medisch advies vooraf nodig kan zijn: hemofilie of andere bloedstollingsstoornissen, chronische huidaandoeningen, contactallergieën of allergische reacties, diabetes, immuunziekten of auto-immuunziekten, hart- of vaatziekten.",
+  "Ik begrijp dat tatoeëren tijdens het gebruik van de volgende medicijnen de kans op complicaties, slechte genezing of infectie kan vergroten en uitstel van de behandeling nodig kan maken: antibiotica, bloedverdunners, immunosuppressiva, Accutane / isotretinoïne, chemotherapie of kankerbehandeling, andere medicijnen die de genezing of het immuunsysteem beïnvloeden. Ik begrijp dat tatoeëren tijdens de zwangerschap niet is toegestaan vanwege mogelijke gezondheids- en infectierisico's.",
+  "Ik begrijp dat touch-ups in principe bij de tattoo inbegrepen zijn, tenzij anders vermeld. Door natuurlijke verschillen in genezing kan een touch-up soms nodig zijn om het beoogde genezen resultaat te bereiken.",
+  "Ik begrijp dat ik zelf verantwoordelijk ben voor het zorgvuldig controleren en goedkeuren van de spelling, het ontwerp, de plaatsing, de grootte en de bedoelde betekenis van de tattoo voordat er getatoeëerd wordt.",
+];
+
+const defaultScheduleNotesNl = [
+  "Begin van de afspraak",
+  "We bespreken de stencil — de stencil wordt gemaakt en geplaatst",
+  "Start met tatoeëren",
+  "Lunchpauze. Dit is flexibel — we nemen elk uur ook korte pauzes.",
+  "Einde van het tatoeëren voor vandaag",
+  "Er wordt een foto van de tattoo gemaakt en de tattoo wordt ingepakt",
+];
+
 export default function AftercarePage() {
   const settings = useSiteSettings();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
     sanityClient.fetch(`*[_type == "aftercarePage"][0]`).then(setCms).catch(() => {});
   }, []);
 
-  const prepareSteps      = cms?.prepareSteps      ?? defaultPrepareSteps;
-  const aftercareSteps    = cms?.aftercareSteps    ?? defaultAftercareSteps;
-  const avoidItems        = cms?.avoidItems        ?? defaultAvoidItems;
-  const importantInfo     = cms?.importantInfo     ?? defaultImportantInfo;
-  const clientDeclaration = cms?.clientDeclaration ?? defaultClientDeclaration;
-  const schedule: { time: string; note: string }[] = cms?.schedule ?? defaultSchedule;
+  const nl = locale === "nl";
+  // A list from the Studio when it has items, otherwise the built-in list, in the visitor's language.
+  const list = (name: string, en: string[], dutch: string[]): string[] => {
+    const edited = cms?.[nl ? `${name}_nl` : name];
+    return edited?.length ? edited : nl ? dutch : en;
+  };
+  const prepareSteps      = list("prepareSteps", defaultPrepareSteps, defaultPrepareStepsNl);
+  const aftercareSteps    = list("aftercareSteps", defaultAftercareSteps, defaultAftercareStepsNl);
+  const avoidItems        = list("avoidItems", defaultAvoidItems, defaultAvoidItemsNl);
+  const importantInfo     = list("importantInfo", defaultImportantInfo, defaultImportantInfoNl);
+  const clientDeclaration = list("clientDeclaration", defaultClientDeclaration, defaultClientDeclarationNl);
+  const schedule: { time: string; note: string }[] = cms?.schedule?.length
+    ? cms.schedule.map((item: any) => ({ time: item.time, note: (nl && item.note_nl) || item.note }))
+    : defaultSchedule.map((item, i) => ({ time: item.time, note: nl ? defaultScheduleNotesNl[i] : item.note }));
 
   return (
     <>
